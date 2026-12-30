@@ -1,10 +1,23 @@
 # Polyphony · Chuhua
 
-**The model is still writing. The user has already changed their mind.**
+**I built an agent harness that knows when to stay quiet.**
 
 [中文](README.md) · English　｜　[Quick start](#quick-start) · [Harness design](docs/HARNESS.md) · [Build notes](docs/PROCESS.md) · [Skills](skills/README.md)
 
-Polyphony is a Node.js and SQLite agent harness for Chinese-language chat. It tracks a conversation from the first incoming message to the delivery receipt, handling corrections, recalls, and disconnects along the way. Replay it locally **without an API key, a QQ account, or an npm install**.
+What happens when a user changes their mind while an LLM is still writing? What if they unsend a message? When the same person starts a different conversation, what should the AI remember?
+
+A prompt alone can’t pull a stale reply out of a delivery queue. That’s why I built **Polyphony**, a Node.js and SQLite agent harness for Chinese-language chat.
+
+- 🧠 Scope memory to each person and conversation, with corrections and deletion
+- 💬 Handle rapid messages, follow-ups, corrections, and intentional silence
+- 🛡️ Enforce permissions locally and check again before delivery
+- 🔀 Route requests across models and allow failover for temporary errors
+- 💰 Reserve spending in a SQLite transaction before concurrent requests can overspend
+- 🎭 Keep Chuhua’s character consistent across models with a shared voice profile
+
+**1,135 passing tests · Zero npm dependencies · No API key or QQ account required for the offline demo**
+
+The repository includes the runtime, architecture notes, engineering retrospective, and two reusable Agent Skills. If you’re building conversational agents, I’d love to hear about your trickiest edge cases in [Issues](https://github.com/CreeperThomas/Polyphony/issues). Give the project a ⭐ if you find it useful!
 
 ## Two drafts, one delivery
 

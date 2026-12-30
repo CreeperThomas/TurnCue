@@ -1,10 +1,23 @@
 # Polyphony · 初华
 
-**模型还在写，用户已经改口了。**
+**我做了一个能让 AI 学会什么时候闭嘴的 Agent Harness。**
 
 中文 · [English](README.en.md)　｜　[快速体验](#快速体验) · [Harness 设计](docs/HARNESS.md) · [开发复盘](docs/PROCESS.md) · [Skills](skills/README.md)
 
-Polyphony 是用 Node.js 和 SQLite 写的中文对话 Agent Harness。从收到消息到确认送达，它负责处理连发、改口、撤回和断线。你可以在本机重放这些场景，**不用 API Key，不用登录 QQ，也不用安装 npm 依赖**。
+模型还在写回复，你突然改口了怎么办？刚发的消息又撤回了呢？同一个人换了个会话，AI 还应该记得哪些事？
+
+光靠提示词，很难让一条已经排队的回复及时停下来。于是有了 **Polyphony · 复调**，一套用 Node.js 和 SQLite 写的中文对话运行时。
+
+- 🧠 按人和会话隔离记忆，支持纠正和撤回
+- 💬 听懂连发、追问和改口，也知道什么时候该等、该沉默
+- 🛡️ 在本地管理权限，发送前再次核验
+- 🔀 按任务选择模型，遇到临时故障时按授权切换
+- 💰 用 SQLite 事务预留费用，避免并发请求超出预算
+- 🎭 让不同模型共用初华的角色设定，保持说话风格一致
+
+**1,135 项测试通过 · 零 npm 依赖 · 离线演示无需 API Key 或 QQ 账号**
+
+源码、Harness 设计、开发复盘和两份 Agent Skills 都在这个仓库里。如果你也在做对话智能体，欢迎点个 ⭐ Star，或在 [Issues](https://github.com/CreeperThomas/Polyphony/issues) 里分享你遇到的难题。
 
 ## 两份草稿，只发一条
 
