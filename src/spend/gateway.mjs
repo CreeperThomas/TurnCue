@@ -127,7 +127,7 @@ function solText(input){
         key==='reference'&&typeof input.context.reference==='string'&&input.context.reference.length<=160))
   check(Array.isArray(input.lines)&&input.lines.length>0&&input.lines.length<=40&&input.lines.at(-1).self===false)
   for(const line of input.lines)check(exact(line,'self,text,who')&&typeof line.self==='boolean'&&
-    line.who===(line.self?'初华':'群友1')&&typeof line.text==='string'&&line.text.trim())
+    line.who===(line.self?'云雀':'群友1')&&typeof line.text==='string'&&line.text.trim())
 }
 function pack(request,visual=false,writer){
   check(exact(request,'body,format'))

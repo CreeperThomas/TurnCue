@@ -8,7 +8,7 @@ import {runSandbox} from './src/sandbox/run.mjs'
 import {check} from './src/studio/check.mjs'
 
 function database(){
-  const dir=join(homedir(),'Library','Application Support','PolyphonyExampleStudio')
+  const dir=join(homedir(),'Library','Application Support','TurnCueExampleStudio')
   mkdirSync(dir,{recursive:true,mode:0o700})
   const db=join(dir,'rehearsal.sqlite')
   for(const file of [dir,db,db+'-wal',db+'-shm',db+'-journal']){

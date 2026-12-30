@@ -7,7 +7,7 @@ const indirect=/[?？]|有点纠结|想不出|怎么选|拿不定|卡住|谁能|
 const noDraft=(reason,decision='skip')=>({decision,reason,draft:'',source:''})
 
 // A command in a group can only narrow the sender's own participation.
-export const groupPause=text=>/^(?:小?初[华華][,、:!。?~\s]*)?(?:\/shadow\s+off|停止试运行|停止观察|停止预览)[。!]?$/iu.test(text.normalize('NFKC').trim())
+export const groupPause=text=>/^(?:小?[云雲]雀[,、:!。?~\s]*)?(?:\/shadow\s+off|停止试运行|停止观察|停止预览)[。!]?$/iu.test(text.normalize('NFKC').trim())
 
 // All times for queueing and expiry use a monotonic clock. History never contains drafts.
 export function createShadow({model=null,modelName='本机模型',ruleDrafts=true,now=()=>performance.now()}={}){

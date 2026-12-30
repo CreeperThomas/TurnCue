@@ -9,7 +9,7 @@ import {openMembers} from '../../src/memory/member.mjs'
 const day=86400000, base=1700000000000
 const member={origin:'G:11111',actor:'22222'}
 function fixture(t){
-  const dir=mkdtempSync(join(tmpdir(),'chuhua-receipts-'))
+  const dir=mkdtempSync(join(tmpdir(),'sample-receipts-'))
   const path=join(dir,'members.db')
   let db=openMembers(path), now=base
   t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true})})
@@ -208,8 +208,8 @@ test('个人记忆、停聊和来源加入外层事务，撤销或失败时一�
   const send=(text,source)=>members.handle({...member,now:base+source,source,text,at:true})
   db.exec('BEGIN IMMEDIATE')
   send('/memory on',1)
-  send('初华，我喜欢画画',2)
-  send('小初华，别再理我',3)
+  send('云雀，我喜欢画画',2)
+  send('小云雀，别再理我',3)
   db.exec('ROLLBACK')
   for(const table of ['profiles','member_sources','member_stops'])
     assert.equal(db.prepare('SELECT count(*) AS n FROM '+table).get().n,0)
@@ -217,7 +217,7 @@ test('个人记忆、停聊和来源加入外层事务，撤销或失败时一�
   db.exec("CREATE TRIGGER fail_save BEFORE INSERT ON member_sources BEGIN SELECT RAISE(ABORT,'failed'); END")
   assert.throws(()=>send('我喜欢音乐',5),/failed/)
   assert.deepEqual(send('你好',6).context.interests,[])
-  assert.equal(send('初華，别再理我',7).stopped,true)
+  assert.equal(send('雲雀，别再理我',7).stopped,true)
 })
 
 test('无效命令不抢占授权来源，角色扮演、单次动作与明确纠错不会增加熟悉度',t=>{

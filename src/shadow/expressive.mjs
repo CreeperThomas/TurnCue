@@ -1,4 +1,4 @@
-// A small, reviewed subset of 初华-语气范例库. Only these fixed directions
+// A small, reviewed subset of 语气范例库. Only these fixed directions
 // may enter instructions. The example teaches delivery, not a remembered scene.
 import {lostTurn,restored,declinesBanter} from './voice.mjs'
 
@@ -25,7 +25,7 @@ const compact=s=>s.normalize('NFKC').replace(/\s/gu,'')
 
 // Require an invitation in this turn. Prior banter or an ambiguous
 // "I don't know" alone cannot put someone into the scene.
-const invite=/^(?:小?初[华華][,~!]*)?(?:来对戏|接着演|继续对戏)|(?:我们|咱们|咱俩|你和我|你跟我|跟我|和我|陪我)(?:来|一起|接着|继续)?(?:对戏|接戏|演一段|演一下|演一场)|(?:初华|你|轮到你)(?:来|接着|继续)?接戏/u
+const invite=/^(?:小?[云雲]雀[,~!]*)?(?:来对戏|接着演|继续对戏)|(?:我们|咱们|咱俩|你和我|你跟我|跟我|和我|陪我)(?:来|一起|接着|继续)?(?:对戏|接戏|演一段|演一下|演一场)|(?:云雀|你|轮到你)(?:来|接着|继续)?接戏/u
 const directed=/\([^()]{0,32}(?:望着你|看着你|(?:探头|抬头|笑着|抬眼|歪头)看你|看向你|望向你|凑到你|走向你|朝你|冲你|对着你|靠近你|盯着你|向你伸手)[^()]{0,20}\)/u
 const spectator=/假设|如果|举例|扮演|转发|[他她](?:问|说)|别人|你们|["“”「」『』]/u
 const withdraw=/别演|不演|停下|算了|后退|往后躲|不玩了|退开|走开|躲开|别碰|放开|不想|不愿|别靠|别过来|不喜欢|不舒服|出戏|到此为止/u

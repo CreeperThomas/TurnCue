@@ -20,12 +20,12 @@ export const cases = {
 // 未点名的群聊，用预写的判断和草稿模拟一次模型返回。
 export const groupScenes = {
   open: {title:'向全群提问',message:'这张地图里哪个彩蛋最难找呀？',
-    decision:'speak',reason:'在问全群，初华也能分享自己的发现。判断和草稿来自同一次模拟。',
+    decision:'speak',reason:'在问全群，云雀也能分享自己的发现。判断和草稿来自同一次模拟。',
     reply:'出生点背后那个吧，谁进地图第一件事是回头呀',playful:'出生点背后那个，我都通关了才发现自己漏了第一步（捂脸'},
   unfinished: {title:'话还没说完',message:'刚才我在出生点发现了个东西，等我截个图',
     decision:'wait',reason:'对方还要补图，先等下一条消息。现在不写草稿。'},
   aside: {title:'两人已约好',message:'好嘞，那咱俩八点在出生点碰头',
-    decision:'skip',reason:'两个人已经约好时间和地点，初华不用接话。'}
+    decision:'skip',reason:'两个人已经约好时间和地点，云雀不用接话。'}
 }
 // 每个片段是独立的虚构情境。好友申请本身不进入模型，也不改变私聊许可。
 export const dmScenes = {
@@ -57,7 +57,7 @@ export function rehearse({key,scene,p,tone='natural',now,other=false,video=false
   })
   if(!Object.hasOwn(scopes,key)||!p||!Object.hasOwn(cases,scene)) return local('找不到对应会话。')
   if(p.stop) return local('本人已要求停聊。即使个人记忆关闭，这条边界仍生效。')
-  if(other&&scope.room) return local('对方在问另一位群友，初华不插话。')
+  if(other&&scope.room) return local('对方在问另一位群友，云雀不插话。')
   if(scene==='direct'){
     if(key!=='dm'||!Object.hasOwn(dmScenes,dmScene))return local('只在对应私聊排练。')
     if(dmScene==='request')return local('等待人工确认，申请备注不交给模型。通过好友与允许私聊分别确认。','','待确认')
@@ -88,7 +88,7 @@ export function rehearse({key,scene,p,tone='natural',now,other=false,video=false
   }
   if(scene==='direct'){
     if(dmScene==='hello'){
-      r.reply=alt?'嗨，我叫初华，是个 AI，这里就咱俩啦，刚才想跟我聊什么呀？':'嗨，我是初华，群里那只 AI，这里就咱俩啦，你慢慢打，我保证不抢答（乖巧'
+      r.reply=alt?'嗨，我叫云雀，是个 AI，这里就咱俩啦，刚才想跟我聊什么呀？':'嗨，我是云雀，群里那只 AI，这里就咱俩啦，你慢慢打，我保证不抢答（乖巧'
       r.reason='已经获准私聊，对方先打招呼。只接对方提到的群聊，不调取群记录。'
     }else if(dmScene==='early'){
       r.reply='摸摸收到啦，咱俩的认识顺序好像有点反了诶，我还不知道该怎么叫你呢'

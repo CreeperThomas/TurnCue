@@ -33,11 +33,11 @@ test('工作室只允许两个虚构联系人和固定创作，额外账号、�
 test('私聊排练可批准、更新偏好、查看、撤回、停聊、取消和忘记，A 的偏好不能给 B',async t=>{
   const {contact,say,now}=desk(t)
   assert.equal((await contact('request')).profile.state,'pending')
-  assert.equal((await say('允许我管理初华')).draft,undefined)
+  assert.equal((await say('允许我管理云雀')).draft,undefined)
   assert.equal((await contact('approve')).profile.state,'approved')
   assert.equal((await say('/memory on')).profile.memory,true)
   const at=now()
-  const intro=await say('初华你好')
+  const intro=await say('云雀你好')
   assert.match(intro.draft,/AI/i)
   assert.ok(now()-at>=1000)
   assert.deepEqual((await say('我喜欢画画')).profile.interests,['drawing'])

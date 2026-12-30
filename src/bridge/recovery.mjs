@@ -28,7 +28,7 @@ export async function supervise({run,report,signal,enabled=false,standby=false,i
   while(!signal.aborted){
     if(continuous||attempts){
       if(!continuous&&attempts>delays.length)
-        return report({state:'error',detail:'连接未恢复，已停止重连。请在「初华小号登录」核对在线状态。'})
+        return report({state:'error',detail:'连接未恢复，已停止重连。请在「云雀小号登录」核对在线状态。'})
       const left=remaining()
       if(left<=0)return expired()
       const wait=attempts?(delays[attempts-1]??slow):standbyDelay

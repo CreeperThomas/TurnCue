@@ -6,7 +6,7 @@ const lifetime=180*86_400_000
 const capacity=24
 const maximumLabels=8
 const persistent=new Set(['favorite','boundary','promise','joke'])
-const names={peer:'对方',self:'初华'}
+const names={peer:'对方',self:'云雀'}
 const games={detective:'推理游戏',puzzle:'拼图',chess:'象棋',go:'围棋',cards:'斗地主',game:'小游戏',sudoku:'数独',riddle:'谜题'}
 const snacks={custard:'布丁',caramel:'焦糖布丁',tea:'奶茶',milk:'牛奶',coffee:'咖啡',ice:'冰淇淋',
   cake:'蛋糕',soda:'可乐',sugar:'糖',chocolate:'巧克力',popsicle:'雪糕',latte:'拿铁',bubble:'珍珠奶茶',cookie:'饼干',blackTea:'红茶',sparkling:'汽水',water:'气泡水',cheesecake:'芝士蛋糕',cheese:'芝士',fruit:'水果',mango:'芒果'}
@@ -55,11 +55,11 @@ function parsePart(text){
     const value=boundary[1]==='调侃我'?'tease':boundary[1]==='捉弄我'?'laugh':'jokes'
     return {kind:'boundary',value,avoid:true}
   }
-  let m=/^(?:我们|咱们)?(?:下|玩)?(.{1,6}?)(?:[这那]?局)?(我|你|初华)(赢|输)了$/u.exec(line)
+  let m=/^(?:我们|咱们)?(?:下|玩)?(.{1,6}?)(?:[这那]?局)?(我|你|云雀)(赢|输)了$/u.exec(line)
   if(m&&key(games,m[1]))return named('score',m[1],games,{who:who(m[2]),won:m[3]==='赢'})
-  m=/^(我|你|初华)(?:下|玩)?(.{1,6})(赢|输)了$/u.exec(line)
+  m=/^(我|你|云雀)(?:下|玩)?(.{1,6})(赢|输)了$/u.exec(line)
   if(m&&key(games,m[2]))return named('score',m[2],games,{who:who(m[1]),won:m[3]==='赢'})
-  m=/^(我|你|初华)还?欠(我|你|初华)(?:一个|一杯|一块|一份|一碗|一根|一颗|一盒|个)?(.{1,8})$/u.exec(line)
+  m=/^(我|你|云雀)还?欠(我|你|云雀)(?:一个|一杯|一块|一份|一碗|一根|一颗|一盒|个)?(.{1,8})$/u.exec(line)
   if(m&&who(m[1])!==who(m[2]))return named('debt',m[3],snacks,{who:who(m[1])})
   m=/^(?:我们|咱们)(?:俩)?一起(.{1,10})$/u.exec(line)
   if(m){
@@ -79,7 +79,7 @@ function parsePart(text){
     if(m[2].startsWith('被'))return named('boundary',m[2],boundaries,{avoid})
     if(m[1]!=='不想')return named('favorite',m[2].replace(/^[吃喝]/u,''),topics,{avoid})
   }
-  m=/^(我|你|初华)(.{1,8})了$/u.exec(line)
+  m=/^(我|你|云雀)(.{1,8})了$/u.exec(line)
   if(m)return named('mishap',m[2],accidents,{who:who(m[1])})
   m=/^(?:我们的梗是|咱们的梗是|梗[: ]?)(.{1,10})$/u.exec(line)
   if(m)return named('joke',m[1],jokes)
@@ -89,16 +89,16 @@ function parsePart(text){
 // quotations, role play, hypotheticals and unrecognized suffixes do not match.
 function parse(text,manual){
   if(typeof text!=='string'||text.length>68)return []
-  let line=text.normalize('NFKC').trim().replace(/[。!~]+$/u,'').replace(/^小?初[华華][, ]+/u,'')
+  let line=text.normalize('NFKC').trim().replace(/[。!~]+$/u,'').replace(/^小?[云雲]雀[, ]+/u,'')
     .replace(/^(?:记住|记一下|更正一下|更正|纠正一下|说错了)[,: ]*/u,'')
   if(manual&&line.startsWith('称呼 ')){
     const value=aliasKey(line.slice(3))
     return value?[{kind:'name',value}]:[]
   }
   if(manual)line=line.replace(/^偏好[: ]+/u,'我喜欢').replace(/^话题[: ]+/u,'等会继续聊').replace(/^约定[: ]+/u,'约好下次')
-  line=line.replace(/(我|你|初华)输给了?(我|你|初华)了?/u,(all,a,b)=>who(a)===who(b)?all:a+'输了')
-    .replace(/(推理游戏|象棋|围棋|拼图|小游戏|斗地主|谜题|数独),(我|你|初华)(赢|输)了/u,'$1$2$3了')
-    .replace(/(我|你|初华)([输赢])了,欠/u,'$1$2了,$1欠')
+  line=line.replace(/(我|你|云雀)输给了?(我|你|云雀)了?/u,(all,a,b)=>who(a)===who(b)?all:a+'输了')
+    .replace(/(推理游戏|象棋|围棋|拼图|小游戏|斗地主|谜题|数独),(我|你|云雀)(赢|输)了/u,'$1$2$3了')
+    .replace(/(我|你|云雀)([输赢])了,欠/u,'$1$2了,$1欠')
     .replace(/(约好|说好|约定)了?,下次/u,'$1下次')
   const parts=line.split(/[,、]/u)
   if(parts.length>3)return []
@@ -113,7 +113,7 @@ function render(item){
   const actor=word(names,item.who)
   const detail=word(vocabulary[kind]??{},value)
   if(!detail)return
-  const subject=actor==='对方'?'初华':'对方'
+  const subject=actor==='对方'?'云雀':'对方'
   const modifier=item.modifier?word(qualifiers,item.modifier):''
   const verb=item.avoid?'不喜欢':'喜欢'
   switch(kind){
@@ -222,7 +222,7 @@ export function declineBanter(person,text,source,ms,now){
 export function remember(person,text,source,receipt,ms,now,manual=false,fix=false){
   const p=person.profile
   if(person.state!=='approved'||person.stopped||!p?.learning||(!manual&&!receipt)||typeof text!=='string')return
-  const line=text.normalize('NFKC').trim().replace(/^小?初[华華][, ]+/u,'')
+  const line=text.normalize('NFKC').trim().replace(/^小?[云雲]雀[, ]+/u,'')
   const explicit=manual||/^(?:记住|记一下)/u.test(line)
   const correction=fix||/^(?:更正|纠正一下|说错了)[,: ]*/u.test(line)
   for(const item of parse(text,manual))saveNote(p,{...item,source,receipt,at:ms},now,explicit,correction)
@@ -245,7 +245,7 @@ export function forget(profile,op,ms){
 // Source-time comparison prevents stale removals from deleting newer facts.
 export function withdraw(profile,text,ms){
   if(!profile.notes)return false
-  const line=text.normalize('NFKC').trim().replace(/[。!~]+$/u,'').replace(/^小?初[华華][, ]+/u,'')
+  const line=text.normalize('NFKC').trim().replace(/[。!~]+$/u,'').replace(/^小?[云雲]雀[, ]+/u,'')
   const denied=deniedMilestone(line)
   if(denied){
     profile.notes=profile.notes.filter(e=>e.at>ms||e.kind!=='milestone'||e.value!==denied)
@@ -261,7 +261,7 @@ export function withdraw(profile,text,ms){
   }
   let m=/^(?:忘掉|忘记|删掉)(?:这次的|上次的|我们的|那个)?(.{1,6})$/u.exec(line)
   if(m&&key(slots,m[1])){forget(profile,m[1],ms);return true}
-  m=/^(我|你|初华)(?:已经)?把(.{1,7})还给(你|我|初华)了$/u.exec(line)
+  m=/^(我|你|云雀)(?:已经)?把(.{1,7})还给(你|我|云雀)了$/u.exec(line)
   if(m&&who(m[1])!==who(m[3])){
     const match=named('debt',m[2],snacks,{who:who(m[1])})
     if(match&&profile.notes.some(e=>sameFact(e,match))){

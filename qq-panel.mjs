@@ -25,7 +25,7 @@ async function launch(input){
     try{
       await promisify(execFile)(process.execPath,['--test','--test-reporter=dot',
         'test/harness/capabilities.test.mjs','test/bridge/rehearsal.test.mjs','test/bridge/recovery.test.mjs','test/bridge/group-memory.test.mjs','test/bridge/group-media.test.mjs','test/bridge/trial.test.mjs','test/bridge/shared.test.mjs',
-        'test/memory/receipts.test.mjs','test/memory/relationships.test.mjs','test/shadow/conversation-social.test.mjs','test/shadow/chuhua.test.mjs','test/shadow/conversation-replay.test.mjs'],{
+        'test/memory/receipts.test.mjs','test/memory/relationships.test.mjs','test/shadow/conversation-social.test.mjs','test/shadow/compose.test.mjs','test/shadow/conversation-replay.test.mjs'],{
         cwd:fileURLToPath(new URL('.',import.meta.url)),timeout:11000,signal:ctrl.signal,env:{},maxBuffer:65536})
       emit({state:'checked',detail:'心跳、续聊、语气、记忆和撤回演练通过，未连接 QQ',mentions:1})
     }catch{emit({state:'error',detail:'本机演练未完成，请核实 Node 版本和安装包完整性',mentions:0})}

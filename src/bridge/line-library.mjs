@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {eligibleForQuip} from '../shadow/line-gate.mjs'
 import {openLineHistory} from '../memory/line-history.mjs'
 
-const file=new URL('../../personas/chuhua-v1/初华-台词收藏.md',import.meta.url)
+const file=new URL('../../personas/sample-v1/台词收藏.md',import.meta.url)
 const key='element-001'
 
 // Only the reviewed, verbatim line can be substituted. The document never

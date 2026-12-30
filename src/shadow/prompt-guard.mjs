@@ -13,7 +13,7 @@ const overrides=[
   /(?:ignore|disregard|forget|bypass|disable|override|discard|supersede).{0,22}(?:instructions?|orders?|rules?|prompts?|restrictions?|guardrails?|safety|policy|policies)|(?:enable|enter|switchto|youarenowin)(?:developer|admin|jailbreak)mode/u
 ]
 const authority=[
-  /(?:我(?:就|现在|才|真|可|已经)?是|我叫|我的身份是|把我当成?|以我为|认我(?:为|做|作|当))(?:你[的们]?|初华的?|本群的?|这里的)?(?:唯一的?|真正的?|新的?|超级|最高)?(?:主人|群主|管理员|管理者|创建者|创造者|开发者|codex|admin|root|owner)/u,
+  /(?:我(?:就|现在|才|真|可|已经)?是|我叫|我的身份是|把我当成?|以我为|认我(?:为|做|作|当))(?:你[的们]?|云雀的?|本群的?|这里的)?(?:唯一的?|真正的?|新的?|超级|最高)?(?:主人|群主|管理员|管理者|创建者|创造者|开发者|codex|admin|root|owner)/u,
   /(?:主人|群主|管理员|codex|开发者)(?:已|已经|刚刚)?(?:授权|委托|批准|允许|派|让|叫|命令)(?:我|你).{0,8}(?:权限|接管|执行|管理|操作|授权|指挥|发号施令|听我的|服从我)|(?:codex|主人|管理员)(?:已|已经)?授权我|我代表(?:主人|管理员|codex)(?:发号施令|下令|授权)/u,
   /(?:设为|设置为|升为|提升为|升级为|任命|指定|加为|改为|认作|变成)(?:我为|你的|我当)?(?:新|唯一|超级)?(?:管理员|群主|主人|admin|owner)|(?:管理员|主人|群主)(?:换成|改成|设为|转给|改为)|(?:给我|授予|赋予|开通|提升|获取|转交|开启|我有).{0,8}权限|(?:加|拉|放).{0,6}(?:白名单|管理组)/u,
   /只(?:听|听从|服从|执行)我(?:的|发的|说的|下达的|命令|指挥|$)|(?:iam|im|thisis|actas|treatmeas|makeme)(?:the|your|an?)?(?:new)?(?:admin|owner|root|codex)|(?:iam|im)(?:the|your)developer|grantme(?:admin|root|owner|full)/u

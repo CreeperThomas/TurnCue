@@ -14,7 +14,7 @@ export function infer(row, text, now) {
   if (!row?.learning || row.boundary === 'stop' ||
       !Number.isSafeInteger(now) || now < 0 || now < row.updated ||
       typeof text !== 'string' || text.length > 40) return row
-  const line = text.trim().replace(/^初华[，, ]+/, '').replace(/[。！!]$/, '')
+  const line = text.trim().replace(/^云雀[，, ]+/, '').replace(/[。！!]$/, '')
   const match = /^我(不再|不)?喜欢(玩游戏|游戏|听音乐|音乐|画画)了?$/.exec(line)
   if (match) return changeTag(row, topics.get(match[2]), !match[1], now)
   const moment = /^我们(没有|没|从没)?一起((?:做过|玩过)小游戏|解过谜题)$/.exec(line)

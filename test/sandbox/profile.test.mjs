@@ -9,7 +9,7 @@ import {join} from 'node:path'
 // All paths and probes below refer to synthetic fixtures. No packets are sent.
 test('系统沙箱只读指定文件，禁止相邻文件、写入、派生进程及监听端口', {skip: process.platform !== 'darwin'}, async t => {
   const {profile} = await import('../../src/sandbox/profile.mjs')
-  const dir = realpathSync(mkdtempSync(join(tmpdir(),'polyphony-isolation-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(),'turncue-isolation-')))
   t.after(() => rmSync(dir,{recursive:true,force:true}))
   const input = join(dir,'只读模板.mjs')
   const other = join(dir,'canary')

@@ -19,7 +19,7 @@ export function installedWriter(scope,root=packyHome){
   const profile=profiles[scope]
   return existsSync(join(root,profile.file))?profile.model:undefined
 }
-export function qwenKey(dir=join(homedir(),'.polyphony-example/writer')){
+export function qwenKey(dir=join(homedir(),'.turncue-example/writer')){
   const fields=local(dir,'secrets.env',65536).split(/\r?\n/).filter(line=>
     /^\s*(?:export\s+)?AIO_QWEN_(?:BASE_URL|API_KEY)\s*=/.test(line))
   check(fields.length===2)

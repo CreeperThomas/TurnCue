@@ -2,7 +2,7 @@ import {promptAttack} from '../shadow/prompt-guard.mjs'
 
 // Parse one plain-text turn. The caller still verifies the sender, room,
 // quote/attachment policy and freshness before doing anything with it.
-const command=/^(?:小?初[华華][，,、：:~～ ]*)?(?:[\\＼]?(习惯学习|学习|补课|忘掉梗)|[\/\\＼]learn)(?=$|[\s：:“「『《【"‘'])/u
+const command=/^(?:小?[云雲]雀[，,、：:~～ ]*)?(?:[\\＼]?(习惯学习|学习|补课|忘掉梗)|[\/\\＼]learn)(?=$|[\s：:“「『《【"‘'])/u
 const quotes=new Map([['“','”'],['「','」'],['『','』'],['《','》'],['【','】'],['"','"'],["'","'"],['‘','’']])
 const personal=/手机|电话|联系方式|账号|帐号|支付宝|银行卡|微信|邮箱|身份证|住址|地址|学号|工号|姓名|真名|网名|昵称|群名|群号|个人信息|住院|病历|门牌|家住|宿舍|聊天记录|隐私|私聊|私信|QQ|UID|email|[零〇一二三四五六七八九]{5}/iu
 const secret=/密码|密钥|秘钥|私钥|口令|令牌|凭证|验证码|授权码|二维码|apikey|token|secret|cookie|password|passwd|authorization|credential/iu

@@ -33,7 +33,7 @@ function classify(text){
 export function groupBoundary(text){
   if(typeof text!=='string'||text.length>96||/[\p{Cc}\p{Zl}\p{Zp}]/u.test(text))return
   const line=text.normalize('NFKC').replace(/[\s\p{Cf}]/gu,'')
-    .replace(/^小?初[华華](?:酱|同学)?[呀啊]?[,。.!?~、]*/u,'')
+    .replace(/^小?[云雲]雀(?:酱|同学)?[呀啊]?[,。.!?~、]*/u,'')
     .replace(/^(?:我没有?在?开玩笑|我说真的|就?到这[儿里]?吧)[,。.!?~、]*/u,'')
   const whole=classify(line)
   if(whole)return whole

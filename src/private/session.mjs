@@ -3,7 +3,7 @@ import {intent,withEvidence,finishEvidence} from '../spend/search.mjs'
 import {promptAttack} from '../shadow/prompt-guard.mjs'
 import {canView,combinePicture,declinePicture,groundedReply,newTopic,photoHint,pictureSummary,pictureTTL,recentRow,unseenHint,visualPrompt} from './picture.mjs'
 import {finishStyle,nextRest,styleFor} from '../shadow/expressive.mjs'
-import {compose} from '../shadow/chuhua.mjs'
+import {compose} from '../shadow/compose.mjs'
 import {afterReceipt,stickerPlan,renderSticker} from './chat-stickers.mjs'
 import {setTimeout as delay} from 'node:timers/promises'
 import {deliveryMode,stickerDraft,specialDraft,gentleDecline,silentGrokIssue,combinePictures,observePictures} from './modes.mjs'
@@ -54,8 +54,8 @@ const stopAction=/^(?:停|停止|停聊|停止(?:回复|聊天|联系我|给我�
 const noContact=/^(?:不要|别|不用|不许|无需|不必|不准|不需要)(?:再|继续)?(?:(?:回|回复|打扰|理)(?:我)?|来烦我|联系我|给我发(?:送)?(?:消息|信息|私信)|(?:跟|和)我聊(?:天)?)$/u
 function parse(text){
   const normalized=text.normalize('NFKC').trim()
-  const line=normalized.replace(/^小?初[华華][,、:!。?~\s]*/u,'').replace(/\s+/gu,' ').toLowerCase()
-  const direct=line.replace(/ /g,'').replace(/[,、!。~]+小?初[华華][!。~]*$/u,'')
+  const line=normalized.replace(/^小?[云雲]雀[,、:!。?~\s]*/u,'').replace(/\s+/gu,' ').toLowerCase()
+  const direct=line.replace(/ /g,'').replace(/[,、!。~]+小?[云雲]雀[!。~]*$/u,'')
   const action=direct.replace(/^(?:请)?(?:你)?(?:先)?/u,'').replace(/(?:了|啦|吧)?[,!。~]*$/u,'')
   if(quiet.test(direct)||stopAction.test(action)||noContact.test(action))return 'stop'
   if(/^(?:以后)?(?:不要|别|不用|不许|不准|不必|不需要|无需)(?:再)?主动(?:联系我?|找我|(?:跟|和)我(?:说话|聊(?:天)?)|打扰我|分享|给我发消息|发消息)?$/u.test(action))return 'proactive off'
@@ -66,7 +66,7 @@ function parse(text){
 
 // Only a pinned private relay supplies adminPeer. Never derive it from a
 // display name, family role, memory, model result or field on a chat event.
-const askAdmin=text=>/^(?:\/admin(?:\s+status)?|(?:小?初[华華][,、:!。?~\s]*)?(?:谁是你的(?:唯一的?)?(?:QQ\s*)?管理员|你的(?:QQ\s*)?管理员是谁|谁能管理你|谁是你的主人|你的主人是谁|我是你的主人吗|我(?:是不是|是)你的(?:唯一的?)?(?:QQ\s*)?管理员吗?)[?~。!]*)$/iu.test(text.normalize('NFKC').trim())
+const askAdmin=text=>/^(?:\/admin(?:\s+status)?|(?:小?[云雲]雀[,、:!。?~\s]*)?(?:谁是你的(?:唯一的?)?(?:QQ\s*)?管理员|你的(?:QQ\s*)?管理员是谁|谁能管理你|谁是你的主人|你的主人是谁|我是你的主人吗|我(?:是不是|是)你的(?:唯一的?)?(?:QQ\s*)?管理员吗?)[?~。!]*)$/iu.test(text.normalize('NFKC').trim())
 
 // Use normalization only to keep malformed or quoted controls local.
 // Authority is granted exclusively against the original, unmodified text.
@@ -497,7 +497,7 @@ export function openPrivate({writer,tools,adminPeer,friendPeer,beginCheck,path='
         job.localText=response.text
         job.studyReceipt=response.confirm
       }
-      const lastReply=rows.findLast(r=>r.self)?.text?.replace(/^我是初华，一个 AI。/u,'')
+      const lastReply=rows.findLast(r=>r.self)?.text?.replace(/^我是云雀，一个 AI。/u,'')
       const light=bound&&kind==='text'&&!pending.length&&!unseen&&lightReply(text,lastReply)
       if(kind==='missing'||unseen)recordOutcome('mediaMissing')
       if(kind==='text'||kind==='missing'||job.asset)
@@ -510,7 +510,7 @@ export function openPrivate({writer,tools,adminPeer,friendPeer,beginCheck,path='
         session.rows=rows
         if(debounce)await wait(debounce,undefined,{signal})
         result=checkReply({decision:'speak',draft:light},{bound,...isolatedChecks(text,status)})
-        if(result.decision==='speak'&&!status.introduced)result.draft='我是初华，一个 AI。'+result.draft
+        if(result.decision==='speak'&&!status.introduced)result.draft='我是云雀，一个 AI。'+result.draft
       }else if(kind==='admin'||kind==='list'||kind==='offer'||kind==='decline'){
         session.pending=[]
         // Only a confirmed invitation should become the first line of a new turn.

@@ -57,7 +57,7 @@ export function view(person,now,query=''){
   return {state,stopped,introduced,memory:!!profile,learning:!!profile?.learning,
     ...(person.noOutreach?{proactive:false}:{}),
     ...(memories.length?{memories}:{}),
-    ...(profile?.family==='chuhua-v1'?{family:'chuhua-v1'}:{}),
+    ...(profile?.family==='sample-v1'?{family:'sample-v1'}:{}),
     preference:local?.preference??null,familiarity:local?.familiarity??0,
     interests:local?.interests.map(entry=>entry.kind)??[]}
 }
@@ -69,8 +69,8 @@ export function enableFamilyMemory(contacts,peer,now){
   return contacts.change(peer,now,person=>{
     if(person.state!=='approved'||person.stopped||now<person.stamp)throw Error('scope')
     control(person,'on',fingerprint(peer,'local',randomUUID()),now)
-    if(person.profile.family!=='chuhua-v1'){
-      person.profile.family='chuhua-v1'
+    if(person.profile.family!=='sample-v1'){
+      person.profile.family='sample-v1'
       person.stamp=now
       person.version++
     }

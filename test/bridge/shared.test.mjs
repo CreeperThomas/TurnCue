@@ -8,7 +8,7 @@ import * as bridge from '../../src/bridge/shared.mjs'
 const a='20001',b='20002',c='20003',origin='G:80001',other='G:80002'
 const vote='/memory group 全员凶手', puzzle='这局剧本杀怎么猜凶手'
 function session(t){
-  const dir=mkdtempSync(join(tmpdir(),'chuhua-cues-'))
+  const dir=mkdtempSync(join(tmpdir(),'sample-cues-'))
   const path=join(dir,'members.sqlite')
   assert.equal(typeof bridge.openChatMemory,'function')
   let m=bridge.openChatMemory(path), id=1000000, now=1700000000000

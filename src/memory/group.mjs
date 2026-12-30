@@ -1,7 +1,7 @@
 import {aliasName,relationshipControl,milestone,deniedMilestone,milestoneNames,lookingBack} from './relationships.mjs'
 export {relationshipControl}
 
-// One explicit request addressed to 初华. Quotes, questions and examples do
+// One explicit request addressed to 云雀. Quotes, questions and examples do
 // not change permissions. The bridge applies its usual source/replay checks.
 const commands=new Map([
   ['开启记忆','on'],['打开记忆','on'],['关闭记忆','off'],['忘记我','forget'],
@@ -13,7 +13,7 @@ const commands=new Map([
 ])
 export function groupMemoryControl(text,at){
   const line=text.normalize('NFKC').trim()
-  const named=/^小?初[华華][,、:!。?~\s]*/u
+  const named=/^小?[云雲]雀[,、:!。?~\s]*/u
   if(!named.test(line)&&at!==true)return text
   const body=line.replace(named,'').replace(/^(?:请你?|麻烦你?)\s*/u,'').replace(/[!。~]+$/u,'')
   const op=commands.get(body)??relationshipControl(body)??eventRemoval(body)
@@ -45,7 +45,7 @@ export const groupMoments=Object.freeze(Object.keys(moments))
 const games={detective:'推理游戏',game:'小游戏',chess:'象棋',go:'围棋',sudoku:'数独',puzzle:'拼图'}
 const activities={detective:'玩推理游戏',game:'玩小游戏',chess:'下象棋',go:'下围棋',
   puzzle:'玩拼图',story:'写故事',riddle:'解谜',drawing:'画画'}
-const outcomes={peer_won:'对方赢了',peer_lost:'对方输了',self_won:'初华赢了',self_lost:'初华输了'}
+const outcomes={peer_won:'对方赢了',peer_lost:'对方输了',self_won:'云雀赢了',self_lost:'云雀输了'}
 const labels=new Map(Object.entries(milestoneNames).map(([key,name])=>[key,'两人'+name]))
 for(const [code,name] of Object.entries(games)){
   for(const [outcome,result] of Object.entries(outcomes))labels.set('score_'+code+'_'+outcome,'上次'+name+result)
@@ -72,7 +72,7 @@ export function eventKind(kind){
 
 export function groupEvent(text,at){
   if(typeof text!=='string'||text.length>48)return
-  const named=/^小?初[华華][,、:!。~\s]*/u
+  const named=/^小?[云雲]雀[,、:!。~\s]*/u
   const normalized=text.normalize('NFKC').trim()
   if(!at&&!named.test(normalized))return
   const clean=normalized.replace(named,'').replace(/[!。~]+$/u,'')
@@ -81,7 +81,7 @@ export function groupEvent(text,at){
   const fix=/^(?:更正一下|纠正一下|更正|说错了)/u.test(clean)
   const first=milestone(line)
   if(first)return {kind:first,fix}
-  const score=/^(?:我们|咱们)?(?:玩|下)?(.{1,6}?)(?:[这那]?局)?,?(我|你|初华)(赢|输)了$/u.exec(line)
+  const score=/^(?:我们|咱们)?(?:玩|下)?(.{1,6}?)(?:[这那]?局)?,?(我|你|云雀)(赢|输)了$/u.exec(line)
   const game=score&&keyOf(games,score[1])
   if(game)return {kind:'score_'+game,fix,outcome:(score[2]==='我'?'peer':'self')+(score[3]==='赢'?'_won':'_lost')}
   const plan=/^(?:我们|咱们)(?:约好|说好|约定)了?,?下次一起(.{1,8})$/u.exec(line)
@@ -140,7 +140,7 @@ export function groupRecall(context){
 
 export function groupFact(text){
   if(typeof text!=='string'||text.length>40)return
-  const line=text.normalize('NFKC').trim().replace(/^小?初[华華][,、:!。?~\s]*/u,'')
+  const line=text.normalize('NFKC').trim().replace(/^小?[云雲]雀[,、:!。?~\s]*/u,'')
     .replace(/[!。~]+$/u,'')
   const first=/^我(?:最近|平时)?(不再|不|很|最|特别|比较)?喜欢(.{1,10}?)了?$/u.exec(line)
   const shared=/^我们(没有|没|从没)?一起(.{1,10})$/u.exec(line)

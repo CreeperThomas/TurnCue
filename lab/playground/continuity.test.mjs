@@ -7,13 +7,13 @@ import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 
-const root = process.env.POLYPHONY_ROOT || resolve(import.meta.dirname, '../..')
+const root = process.env.TURNCUE_ROOT || resolve(import.meta.dirname, '../..')
 const load = path => import(pathToFileURL(resolve(root, path)).href)
 const { openBook } = await load('src/memory/book.mjs')
 const { ledger } = await load('src/spend/ledger.mjs')
 const { route } = await load('src/spend/router.mjs')
 const { outbox } = await load('src/core/outbox.mjs')
-const persona = await readFile(resolve(root, 'personas/chuhua-v1/初华-角色提示词.txt'), 'utf8')
+const persona = await readFile(resolve(root, 'personas/sample-v1/角色提示词.txt'), 'utf8')
 
 const group = 'G:901'
 const actor = '101'
@@ -43,9 +43,9 @@ function fixture(t) {
   return { book, calls, a, b, ask }
 }
 
-test('手动切换模拟后端后，初华提示词与本人本群授权的兴趣保持一致', async t => {
+test('手动切换模拟后端后，云雀提示词与本人本群授权的兴趣保持一致', async t => {
   const { book, calls, a, b, ask } = fixture(t)
-  assert.match(persona, /你叫初华/)
+  assert.match(persona, /你叫云雀/)
   book.learn(group, actor, '我喜欢画画', now)
   await ask([a])
   assert.deepEqual(calls[0].input.memory, {})

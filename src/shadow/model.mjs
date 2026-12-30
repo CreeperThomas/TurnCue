@@ -18,7 +18,7 @@ function decode(bytes){
 export async function localModel(history,signal,port=18080){
   try{
     const lines=recentLines(history)
-    const data=JSON.stringify({model:'polyphony',stream:false,cache_prompt:false,
+    const data=JSON.stringify({model:'turncue',stream:false,cache_prompt:false,
       max_tokens:150,temperature:0.45,response_format:{type:'json_schema',json_schema:{name:'preview',strict:true,schema}},
       messages:[{role:'system',content:system},...examples,
         ...lines.map(({who,text,at,otherAt})=>({role:'user',content:who+(at?'（问你）':otherAt?'（问别人）':'')+'：'+text}))]})

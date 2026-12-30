@@ -33,7 +33,7 @@ async function request(url,type,{fetcher,signal}){
   const redirect=type==='short'
   const result=await fetcher(url,{method:'GET',redirect:redirect?'manual':'error',credentials:'omit',
     referrerPolicy:'no-referrer',cache:'no-store',signal,
-    headers:{'user-agent':'PolyphonyPublicReference/1.0 (local lookup)',accept:type==='json'?'application/json':'text/html'}})
+    headers:{'user-agent':'TurnCuePublicReference/1.0 (local lookup)',accept:type==='json'?'application/json':'text/html'}})
   let reader
   const cancel=()=>{(reader??result.body)?.cancel?.().catch(()=>{})}
   try{

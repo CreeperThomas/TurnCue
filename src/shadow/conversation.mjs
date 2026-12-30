@@ -12,15 +12,15 @@ const lifetime=45_000
 const shareCooldown=180_000
 const skip=(reason,keep=false)=>({reason,keep})
 const userLine=({who,text,at,ms,face})=>({who,text:face&&text.length+face.length<=180?text+face:text,at:!!at,ms})
-const normalize=text=>text.normalize('NFKC').trim().replace(/初華/gu,'初华')
+const normalize=text=>text.normalize('NFKC').trim().replace(/雲雀/gu,'云雀')
 
 // Distinguish calling someone from mentioning them in a story. Do not infer
 // a QQ mention from text. Work with normalized text only for local matching.
-const greeting=/^(?:(?:喂|欸|诶|哎|嘿|嗨|哈[啰喽]|你好|早安|早呀|在吗|在嘛|hi|hello)[~!,。?、\s]*)?小?初华(?:酱|同学|同學|姐姐?)?/iu
-const callEnd=/(?:[,。!?、~\s]+|^(?:我?爱你[呀啊啦]?|我?想你了?|早上好|晚上好|你好|嗨|在[吗嘛]|晚安))小?初华(?:酱|同学)?[~!?呀啊啦呢。\s]*$/u
+const greeting=/^(?:(?:喂|欸|诶|哎|嘿|嗨|哈[啰喽]|你好|早安|早呀|在吗|在嘛|hi|hello)[~!,。?、\s]*)?小?云雀(?:酱|同学|同學|姐姐?)?/iu
+const callEnd=/(?:[,。!?、~\s]+|^(?:我?爱你[呀啊啦]?|我?想你了?|早上好|晚上好|你好|嗨|在[吗嘛]|晚安))小?云雀(?:酱|同学)?[~!?呀啊啦呢。\s]*$/u
 const mention=/^(?:发过|发的|发了|说的|说过|说了|说话|说要|说她|说[:,"“「]|刚才?|之前|昨天|是不是在|在群|在和|在跟|在说|在聊|也在|的|和|跟|被|让|这(?:个|人)|不在(?![吗嘛么?])|要来(?![吗嘛么?])|回(?:复|答)了|觉得(?!呢)|好像|都|又在)/u
 const callStart=/^(?:$|[\s~,!?.。…、呀啊呢哇在你我爱想能可有要会来帮陪好听早晚今明怎干做猜快选看喜请敢还真别不停闭先等喂聊给问醒吃玩打发]|说说|觉得呢|回答我|回我|是不是|一起|推荐(?!的|过|了)|谢谢|拜拜|再见)/u
-// A standalone challenge can be a call. “初华斗图输了” is still a report.
+// A standalone challenge can be a call. “云雀斗图输了” is still a report.
 const playCall=/^(?:接梗|服不服|认输吧|再来一局|再猜一次|来战)[~!。?吧嘛呀啦啊]*$/u
 const directLaugh=/^(?:哈哈哈+|绷不住了?|笑死我了)[~!。呀啊啦]*$/u
 // A standalone English greeting followed by spaces can look like a nickname.
@@ -38,7 +38,7 @@ function vocative(text){
       return rest.replace(/^[\s~,!?.。…、呀啊哇]+/u,'')
   }
   const last=callEnd.exec(text)
-  if(last)return (text.slice(0,last.index)+last[0].split(/小?初华/u)[0]).replace(/[,、\s]+$/u,'')
+  if(last)return (text.slice(0,last.index)+last[0].split(/小?云雀/u)[0]).replace(/[,、\s]+$/u,'')
 }
 
 // Speaker labels, quoted lines and third-person reports do not establish a
@@ -83,7 +83,7 @@ const shift=/^(?:接下来聊点别的|我问个别的|换(?:个|一下)?话题|
 
 // Without a structured address, a name embedded in a sentence is usually
 // about her. A real @ or verified reply is stronger than that weak signal.
-const nameReport=/初华(?:刚才?|之前|昨天|也|又|曾经|曾)?(?:说(?:过|了|的|她|他|自己|[,:“「"])|问(?:过|了|的)|发(?:过|的|了)|告诉我|回(?:复)?(?:了|过))/u
+const nameReport=/云雀(?:刚才?|之前|昨天|也|又|曾经|曾)?(?:说(?:过|了|的|她|他|自己|[,:“「"])|问(?:过|了|的)|发(?:过|的|了)|告诉我|回(?:复)?(?:了|过))/u
 function classify(turn,quoted=false){
   const text=normalize(turn.text),called=vocative(text)
   const named=called!==undefined
@@ -92,10 +92,10 @@ function classify(turn,quoted=false){
   const guard=judge([{...turn,at:true}])
   const unsafe=(!turn.at&&!named&&!quoted&&/难受/u.test(text))||turn.otherAt||guard.decision!=='speak'||(!text&&!turn.at)||/[@\p{Cc}\p{Cf}]/u.test(text)||
     stop.test(body)||stop.test(text.replace(/\s/gu,''))
-  const destination=turn.at||quoted?text.replace(/^(?:小白龙|小龙|白龙)初华[\s,!~。?、]*/u,''):text
+  const destination=turn.at||quoted?text.replace(/^(?:小白龙|小龙|白龙)云雀[\s,!~。?、]*/u,''):text
   const initials=(turn.at||quoted)&&pairedInitials.test(text)
   const elsewhere=(!initials&&otherPerson(called??destination))||quotation.test(text)||reported.test(text)||
-    (!named&&(gameReport.test(text)||nameReport.test(text)||(!turn.at&&!quoted&&text.includes('初华'))))
+    (!named&&(gameReport.test(text)||nameReport.test(text)||(!turn.at&&!quoted&&text.includes('云雀'))))
   const clauses=words.split(/[,。!~]+/u).filter(Boolean)
   const ending=words.replace(/(?:谢+|多谢)(?:你|大家)?[呀啦啊]*$/u,'')
   const laugh=(turn.at||named)&&directLaugh.test(body)
@@ -286,7 +286,7 @@ export function conversation(){
     if(cue.unsafe||context.boundary==='stop'||context.stopped===true||
       (unseen&&(!cue.text||groupBoundary(cue.text))))
       return skip('已收住，不再接这句',!interrupt(who))
-    if(reply!==undefined&&!quoted&&!unseen)return skip('这条引用没有指向本轮的初华',!leave(who))
+    if(reply!==undefined&&!quoted&&!unseen)return skip('这条引用没有指向本轮的云雀',!leave(who))
     if(cue.elsewhere&&!(unseen&&quotedGreeting.test(cue.text)))return skip('转述或在和别人说话',!leave(who))
     const light=(cue.light||turn.nativeFace)&&(direct||current&&focused.kind!=='join'||pending&&pending.kind!=='join')
     if(cue.ended&&!answering&&!light)return skip('这句就聊到这里',!leave(who))
@@ -319,7 +319,7 @@ export function conversation(){
     let kind,wait,reason,ambient=false,history=[]
     if(!newTopic&&previous&&pickedUp)history=previous.history
     if(direct){
-      kind='direct';reason=unseen?'在回复初华的旧消息':quoted?'在回初华刚说的话':'有人在叫初华'
+      kind='direct';reason=unseen?'在回复云雀的旧消息':quoted?'在回云雀刚说的话':'有人在叫云雀'
       if(quoted&&!newTopic&&!history.includes(quoted))history=[quoted]
       if(!reply&&!history.length&&options?.who===who&&/选|哪个|哪种|哪边|怎么挑|你觉得/u.test(cue.body))history=options.history
     }else if(continuing&&!newTopic&&(pending.kind!=='join'||canJoin)){
@@ -403,7 +403,7 @@ export function conversation(){
     if(!plan?.waiting)pendingPlans.delete(plan)
   }
   function rememberReply(text,id,ms,origins){
-    const line={who:'初华',self:true,text,ms}
+    const line={who:'云雀',self:true,text,ms}
     owners.set(line,origins)
     replies.set(id,line)
     if(replies.size>20)replies.delete(replies.keys().next().value)

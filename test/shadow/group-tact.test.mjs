@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compose} from '../../src/shadow/chuhua.mjs'
+import {compose} from '../../src/shadow/compose.mjs'
 
 async function tryDraft(draft,options={}){
   let instructions

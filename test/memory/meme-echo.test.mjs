@@ -23,7 +23,7 @@ test('同一个人重复不算，另一位群友复读才给出两条不含正�
   assert.deepEqual(d.notice(event(c,'4',133,other)),{term:other,samples:[sample(b,'-4',125),sample(c,'4',133)]})
 })
 
-test('初华回执后明确没听懂可升级一次，来源、发言人和原词必须一致',()=>{
+test('云雀回执后明确没听懂可升级一次，来源、发言人和原词必须一致',()=>{
   const d=echoDetector()
   assert.equal(d.notice(event(a,'1',0)),null)
   assert.equal(d.notice(event(a,'1',4,other,true)),null)

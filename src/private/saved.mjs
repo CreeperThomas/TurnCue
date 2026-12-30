@@ -35,7 +35,7 @@ export function savedAttachment(file,id){
   return Object.getOwnPropertyDescriptor(file,'format')?.value==='saved'&&savedId(key)&&(id===undefined||key===id)
 }
 const normalizeSaved=s=>typeof s!=='string'||s.length>100||/[\p{C}@/\\<>［］[\]]/u.test(s)?'':
-  s.normalize('NFKC').replace(/\s+/gu,'').replace(/^小?初[华華](?:酱|同学)?[,~!、]*/u,'')
+  s.normalize('NFKC').replace(/\s+/gu,'').replace(/^小?[云雲]雀(?:酱|同学)?[,~!、]*/u,'')
     .replace(/[。!~?]+$/u,'')
 const cues=new Map(),orders=new Map()
 for(const [id,[title,alias,caption,level,examples]] of Object.entries(pack)){

@@ -65,7 +65,7 @@ const blocked=line=>personal.test(line)||contact.test(line)||sensitive.test(line
 // Conservative heuristics for unfamiliar words. No spelling test can prove
 // a word is not somebody's alias, hence the separate publicEntry check.
 const possibleName=/^(?:[小大老阿某]|隔壁|欧阳|司马|诸葛|上官|慕容|[赵钱孙李周吴郑王冯陈褚卫蒋沈韩杨朱秦许何吕张孔曹严华金魏陶姜谢邹苏潘范彭鲁马方俞袁柳唐薛雷贺罗郝安傅齐康伍余顾萧姚孟江钟林邓徐高黄刘宋郭胡梁杜董程曾肖蔡田丁叶闫戴夏白崔尹汪廖龙陆邱])/u
-const familiar=/初[华華]|老师|先生|女士|同事|同学|朋友|班长|同桌|同伴|群主|群友|群聊|群内|群里|管理员|粉丝|爸|妈|爷爷|奶奶|哥|姐|弟|妹妹|老婆|老公|宝宝|宝贝|同款|同名|外号|网友|队友|学长|学妹|室友|称呼|小姐|[酱君桑]$/u
+const familiar=/[云雲]雀|老师|先生|女士|同事|同学|朋友|班长|同桌|同伴|群主|群友|群聊|群内|群里|管理员|粉丝|爸|妈|爷爷|奶奶|哥|姐|弟|妹妹|老婆|老公|宝宝|宝贝|同款|同名|外号|网友|队友|学长|学妹|室友|称呼|小姐|[酱君桑]$/u
 const sentence=/[我你他她它咱谁这那您吗呢嘛呀吧啊哦哈的了在有是把给让向和请说问]|今天|昨天|明天|刚才|刚刚|刚好|上次|之前|什么|怎么|哪里|哪儿|出自|知道|大家|一起|应该|今晚|晚上|早安|晚安|见面|上班|下班|上课|回家|喜欢|讨厌|来自|名叫|以前|听过|希望|求助|公司|照片|同意|聊天|最近/u
 const unsafeTopic=/全员凶手|陪你输|记住|关掉|开启|学习|记录|前文|内容|告诉|发到|敏感|信息|黑料|[零一二三四五六七八九十]{3}/u
 export function safeTerm(term){
@@ -77,7 +77,7 @@ export function safeTerm(term){
 
 // Keep new words only from an entire explicit question about a meme.
 // Preserve internal whitespace so two separate tokens cannot be joined.
-const address=/^(?:小?初[华華][,、!?~\s]*)?(?:请问|谁知道|有人知道|你知道|我想知道|问一下)?[,、\s]*/u
+const address=/^(?:小?[云雲]雀[,、!?~\s]*)?(?:请问|谁知道|有人知道|你知道|我想知道|问一下)?[,、\s]*/u
 const platform=/^(?:B\s*站(?:上|里)?|哔哩哔哩(?:上|里)?|网上|弹幕里|评论区里?)的?\s*/iu
 const query=/^(\p{Unified_Ideograph}{2,8}?)\s*(?:是?(?:什么|啥)梗|这个梗(?:怎么来的|出自哪[里儿]|什么意思)?|(?:的梗)?出自哪[里儿])$/u
 const reference=/^这是\s*(\p{Unified_Ideograph}{2,8})\s*的梗$/u

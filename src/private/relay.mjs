@@ -14,7 +14,7 @@ import {isExplicitModelRefusal,privateFailure} from '../spend/gateway.mjs'
 const account=id=>typeof id==='string'&&/^[1-9]\d{4,11}$/.test(id)
 const matches=(id,expected)=>id===expected||id===Number(expected)
 const disconnect=new Set(['disable','disconnect','offline'])
-const end=/^(?:小?初[华華][,、:!。?~\s]*)?\/shadow\s+off[!。]?$/iu
+const end=/^(?:小?[云雲]雀[,、:!。?~\s]*)?\/shadow\s+off[!。]?$/iu
 const timeout=45_000
 
 function messageId(id){

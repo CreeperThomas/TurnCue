@@ -268,7 +268,7 @@ test('模拟 OneBot 帧直通私聊适配、Astra 和本地回执，群友正文
   assert.match(calls[0].body.input,/来一局推理游戏吗/)
   assert.doesNotMatch(JSON.stringify(calls),/100123|20002|他人的原话|群聊原话/)
   assert.deepEqual(rpc.slice(1).map(x=>x.action),['check','send'])
-  assert.deepEqual(rpc.filter(x=>x.action==='send'),[{action:'send',text:'我是初华，一个 AI。我先猜，输了不许赖账呀~'}])
+  assert.deepEqual(rpc.filter(x=>x.action==='send'),[{action:'send',text:'我是云雀，一个 AI。我先猜，输了不许赖账呀~'}])
   const end=reports.at(-1)
   assert.equal(end.state,'stopped')
   assert.equal(end.received,1)

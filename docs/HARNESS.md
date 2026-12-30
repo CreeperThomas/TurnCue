@@ -1,8 +1,10 @@
 # Harness 如何管理一轮对话
 
+> 想运行自己的助手？先看[部署指南](DEPLOY.md)。本文介绍完整参考实现。轻量入口只接入了其中的文字对话能力。
+
 [首页](../README.md) · [开发复盘](PROCESS.md) · [维护技能](../skills/README.md)
 
-在 Polyphony 里，harness 指模型周围的运行程序。它接收事件、准备上下文、决定能调用哪些能力，并负责投递和记录结果。`src/harness/` 这个目录只实现了其中的入口隔离和工作室。要完整追踪一条私聊，还要看 `bridge`、`private`、`spend`、`core` 和 `memory`。
+在 TurnCue 里，harness 指模型周围的运行程序。它接收事件、准备上下文、决定能调用哪些能力，并负责投递和记录结果。`src/harness/` 这个目录只实现了其中的入口隔离和工作室。要完整追踪一条私聊，还要看 `bridge`、`private`、`spend`、`core` 和 `memory`。
 
 ## 按一次改口走一遍
 
@@ -34,7 +36,7 @@ sequenceDiagram
 | --- | --- | --- |
 | 收到事件 | 匹配自己的账号、会话、消息来源与心跳，忽略自己发出的消息，处理重复、撤回和停聊 | [绑定](../src/harness/runtime.mjs) · [私聊入口](../src/private/relay.mjs) · [群聊入口](../src/bridge/trial.mjs) |
 | 划分轮次 | 区分补充、改口、追问和独立问题，决定等多久。明确的轻回应可以本地完成 | [分轮](../src/core/rounds.mjs) · [群聊上下文](../src/shadow/conversation.mjs) |
-| 准备材料 | 取当前会话可见的近期发言、获准的有限字段和适用的语气提示。引用归属和引用正文分开处理 | [组装请求](../src/shadow/chuhua.mjs) · [私聊对白](../src/private/dialogue.mjs) |
+| 准备材料 | 取当前会话可见的近期发言、获准的有限字段和适用的语气提示。引用归属和引用正文分开处理 | [组装请求](../src/shadow/compose.mjs) · [私聊对白](../src/private/dialogue.mjs) |
 | 调用能力 | 核验能力、模型、绑定、报价、限流与预算。选定普通写作路径时模型只起草正文，决策路径可返回 `speak / wait / skip` | [授权](../src/bridge/capabilities.mjs) · [网关](../src/spend/gateway.mjs) · [结果格式](../src/shadow/decision.mjs) |
 | 提交 | 检查候选与目标，排队，等待后再次确认。宿主负责最终的身份与关系核验 | [发件箱](../src/core/outbox.mjs) · [宿主接口](../src/bridge/channel.mjs) |
 | 收到结果 | 明确成功才确认相关互动。结果不明时停止该次发送，恢复连接不重放旧稿 | [群聊记忆](../src/bridge/shared.mjs) · [私聊状态](../src/private/contacts.mjs) · [恢复](../src/bridge/recovery.mjs) |
@@ -56,7 +58,7 @@ sequenceDiagram
 
 ## 记忆、身份和角色
 
-[角色提示词](../personas/chuhua-v1/初华-角色提示词.txt)供试读。运行时按条件组合[固定设定](../src/shadow/voice.mjs)与[表达规则](../src/shadow/expressive.mjs)。例如初华可以喜欢布丁，不能仅凭示例断言某人送过她布丁。预审台词另有[预约和冷却](../src/bridge/line-library.mjs)，未提交可取消，确认后才进入七天冷却。
+[角色提示词](../personas/sample-v1/角色提示词.txt)供试读。运行时按条件组合[固定设定](../src/shadow/voice.mjs)与[表达规则](../src/shadow/expressive.mjs)。例如示例助手可以喜欢布丁，不能仅凭示例断言某人送过她布丁。预审台词另有[预约和冷却](../src/bridge/line-library.mjs)，未提交可取消，确认后才进入七天冷却。
 
 - [群内记忆](../src/memory/book.mjs)按会话和人区分。离线演示从关闭开始。跨会话关联需要双方授权，偏好共享另有开关。
 - [工作室](../src/harness/workbench.mjs)使用两个虚构联系人，可分别批准、停聊、恢复和撤销。[普通好友适配器](../src/bridge/friends.mjs)则为每位好友单独打开会话和数据库。该路径首次批准时[会开启结构化记忆](../src/private/session.mjs)，与工作室默认值不同。`/memory off` 关闭并清理个人记忆，`/memory stop` 控制是否继续回复。

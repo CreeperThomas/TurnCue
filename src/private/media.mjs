@@ -8,7 +8,7 @@ import {basename,dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {types} from 'node:util'
 
-const binary=fileURLToPath(new URL('../../../MacOS/ChuhuaMedia',import.meta.url))
+const binary=fileURLToPath(new URL('../../../MacOS/TurnCueMedia',import.meta.url))
 const say='/usr/bin/say'
 const mib=1024*1024, frameMax=96*1024, pcmMax=29*32000
 const png=Buffer.from('89504e470d0a1a0a','hex')
@@ -89,7 +89,7 @@ function voiceProfile(){
   // Only the signed desktop distribution contains the helper. Leave an
   // unconfigured installation on the system voice. Broken profiles fail closed.
   if(!lstatSync(helper,{throwIfNoEntry:false}))return
-  const root=join(homedir(),'.polyphony-example/chuhua-voice')
+  const root=join(homedir(),'.turncue-example/sample-voice')
   const active=join(root,'active.json')
   if(!lstatSync(active,{throwIfNoEntry:false}))return
   trusted(helper)
@@ -158,7 +158,7 @@ async function isolated(signal,task){
   ready(signal)
   check(process.platform==='darwin')
   try{
-    const work=mkdtempSync(join(realpathSync(tmpdir()),'chuhua-media-'))
+    const work=mkdtempSync(join(realpathSync(tmpdir()),'sample-media-'))
     try{
       const result=await task(work)
       ready(signal)

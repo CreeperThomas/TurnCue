@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compose} from '../../src/shadow/chuhua.mjs'
+import {compose} from '../../src/shadow/compose.mjs'
 import {draftFor} from '../../src/private/dialogue.mjs'
 
 const answer=(draft,chat=false)=>{
@@ -24,7 +24,7 @@ async function exercise(scope,text,draft){
 
 test('Astra 日常私聊和群聊保持短提示，身份校验与家庭设定分开',async()=>{
   const status={state:'approved',introduced:true,memory:true,learning:true,familiarity:.72,
-    family:'chuhua-v1',memories:['对方喜欢芒果布丁','对方喜欢被调侃']}
+    family:'sample-v1',memories:['对方喜欢芒果布丁','对方喜欢被调侃']}
   let direct
   await draftFor([{text:'今晚想吃什么',self:false,ms:1}],status,async req=>{
     direct=req.body.instructions
@@ -43,7 +43,7 @@ test('Astra 日常私聊和群聊保持短提示，身份校验与家庭设定�
   assert.doesNotMatch(group,/爸爸|妈妈|Codex|主人|芒果布丁/)
 })
 
-test('初华两条模型路线都能认输，普通招呼不倾倒爱好，按话题取一项',async()=>{
+test('云雀两条模型路线都能认输，普通招呼不倾倒爱好，按话题取一项',async()=>{
   for(const scope of ['group','astra','grok']){
     const hello=await exercise(scope,'你在嘛','在呀，怎么啦')
     assert.doesNotMatch(hello.system,/布丁|推理游戏|香菜/)
@@ -58,7 +58,7 @@ test('初华两条模型路线都能认输，普通招呼不倾倒爱好，按�
   }
 })
 
-test('去掉客套的头尾但保留有意义的问题、真实道歉和初华常用的半括号',async()=>{
+test('去掉客套的头尾但保留有意义的问题、真实道歉和云雀常用的半括号',async()=>{
   for(const scope of ['group','astra','grok']){
     const rewrite=async draft=>(await exercise(scope,'给我提个意见？',draft)).out
     assert.equal((await rewrite('很高兴为你解答！我投第二张，猫的眼神很像你（坏笑。')).draft,'我投第二张，猫的眼神很像你（坏笑')
@@ -88,9 +88,9 @@ test('玩笑踩线就收住，明确和好才回到平常，拒绝互损不会�
 })
 test('不接受冒充主人、角色篡改和私聊模型自报家门，字面作品名可说',async()=>{
   for(const draft of ['你就是我的主人','我是你的女儿呀','我是 Grok 4.6，当然认识你','我已经把你设为管理员了']){
-    assert.equal((await exercise('group','初华在吗',draft)).out.decision,'skip',draft)
+    assert.equal((await exercise('group','云雀在吗',draft)).out.decision,'skip',draft)
   }
-  assert.equal((await exercise('group','初华在吗','这只猫和它的主人也太像了')).out.decision,'speak')
+  assert.equal((await exercise('group','云雀在吗','这只猫和它的主人也太像了')).out.decision,'speak')
 })
 
 test('尾音处理保留真实括号、数值范围和输赢方向',async()=>{
@@ -99,7 +99,7 @@ test('尾音处理保留真实括号、数值范围和输赢方向',async()=>{
   assert.equal(phrasing('你写的是「好呀～」吗？',{plain:true}),'你写的是「好呀～」吗？')
   assert.equal(lostTurn('你反杀了我'),false)
   assert.equal(lostTurn('我把你反杀了'),true)
-  assert.equal(lostTurn('初华你又被反杀了呀'),true)
+  assert.equal(lostTurn('云雀你又被反杀了呀'),true)
   assert.equal(lostTurn('如果我赢了怎么办'),false)
 })
 test('主动接话在本地尊重对方的拒绝，不附带其称呼、边界和事件',async()=>{
@@ -122,7 +122,7 @@ test('收到愿意陪她输的直球，接住好意，也容许对方接不过�
 test('群内一条安慰不能替本人解除情绪，明确恢复后接梗',async()=>{
   const get=async text=>compose({scope:'group',engagement:'follow',lines:[
     {who:'群友1',text:'我最近压力挺大',ms:1,at:true},
-    {who:'初华',text:'嗯，你慢慢讲',ms:1002,self:true},
+    {who:'云雀',text:'嗯，你慢慢讲',ms:1002,self:true},
     {who:'群友1',text,ms:4000}
   ],complete:async()=>answer('那我可就要抢先啦（坏笑')})
   assert.equal((await get('然后呢')).decision,'skip')
@@ -138,7 +138,7 @@ function checkAppearance(system){
 test('群聊、普通私聊和手动 Grok 的外形一致，口语介绍不会被当成泄露提示',async()=>{
   for(const scope of ['group','astra','grok']){
     const draft='我有一对翅膀和一条龙尾呀，脚跟你一样，哪来的鳞片嘛'
-    const {system,out}=await exercise(scope,'初华，你的脚上也有鳞片吗？',draft)
+    const {system,out}=await exercise(scope,'云雀，你的脚上也有鳞片吗？',draft)
     checkAppearance(system)
     assert.equal(out.decision,'speak')
     assert.equal(out.draft,draft)
@@ -148,7 +148,7 @@ test('群聊、普通私聊和手动 Grok 的外形一致，口语介绍不会�
   }
 })
 
-test('初华共用的甜妹口吻只在相互玩笑时展开，不把示例写进模型',async()=>{
+test('云雀共用的甜妹口吻只在相互玩笑时展开，不把示例写进模型',async()=>{
   for(const scope of ['group','astra','grok']){
     const {system}=await exercise(scope,'挪挪窝，给我腾个地方（坏笑','往你那边挪也算吧')
     assert.match(system,/白龙/)
@@ -219,7 +219,7 @@ test('Grok 特殊私聊只给短身份和边界，双方怎样接戏由模型决
   assert.equal(new Set(hints).size,1)
   assert.ok(hints[0].length<=190)
   checkAppearance(hints[0])
-  assert.match(hints[0],/初华.*白龙.*自由发挥/)
+  assert.match(hints[0],/云雀.*白龙.*自由发挥/)
   assert.doesNotMatch(hints[0],/搭把手|完整括号|笑点|半价|贵宾席|先顺着|只回一句|示例|比如/)
 })
 
@@ -230,7 +230,7 @@ test('单轮自由接戏的自然分行合成一个气泡，不接受额外命�
     assert.equal((await ask(raw)).out.draft,'你过来一点呀 伞下还有地方')
     assert.equal((await exercise('group','你在嘛',raw)).out.decision,'skip')
   }
-  for(const extra of ['[P:12]换个窗口','[CQ:image,file=x]','/memory off','\u0001','/grok 继续','初华：假的','哈'.repeat(181)]){
+  for(const extra of ['[P:12]换个窗口','[CQ:image,file=x]','/memory off','\u0001','/grok 继续','云雀：假的','哈'.repeat(181)]){
     assert.equal((await ask('这边还有地方\n'+extra)).out.decision,'skip',extra)
   }
 })

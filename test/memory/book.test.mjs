@@ -130,7 +130,7 @@ test('只在本人本会话自动学习，双群共享不带出兴趣或共同�
 })
 
 test('重开后保留有限字段，任意文本不入库，退出和忘记均删除并关闭', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'polyphony-memory-'))
+  const dir = mkdtempSync(join(tmpdir(), 'turncue-memory-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const path = join(dir, 'test.db')
   const a = openBook(path)

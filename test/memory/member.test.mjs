@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {openMembers} from '../../src/memory/member.mjs'
 
 function fixture(t, disk=false) {
-  const dir=disk && mkdtempSync(join(tmpdir(),'chuhua-members-'))
+  const dir=disk && mkdtempSync(join(tmpdir(),'sample-members-'))
   const path=dir ? join(dir,'members.db') : ':memory:'
   let members=openMembers(path), now=1700000000000
   t.after(()=>{
@@ -138,7 +138,7 @@ test('关联群只能共享双方允许的偏好和熟悉度，停聊撤销借�
   assert.ok(before.familiarity>0)
   assert.equal(before.preference,'brief')
   assert.deepEqual(before.interests,[])
-  const stop=send('初华，先别理我！',{at:true})
+  const stop=send('云雀，先别理我！',{at:true})
   assert.deepEqual(stop,{control:true,stopped:true,context:{}})
   assert.equal(send('你好',other).context.preference,undefined)
   send('/memory drop G:11111',{origin:'P:22222'})

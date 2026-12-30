@@ -11,7 +11,7 @@ export function listeners(text) {
     if(item.startsWith('p'))owner=item.slice(1)
     if(!item.startsWith('n'))continue
     const port=Number(item.slice(item.lastIndexOf(':')+1))
-    if(port===api)return {error:'请先在初华环境关闭 OneBot HTTP 映射（13000）'}
+    if(port===api)return {error:'请先在云雀环境关闭 OneBot HTTP 映射（13000）'}
     if(![web,ws].includes(port)||item!=='n127.0.0.1:'+port||!/^\d+$/.test(owner)||ids.has(port))
       return {error:'端口有冲突或未限定在 127.0.0.1，已取消连接'}
     ids.set(port,owner)
@@ -61,7 +61,7 @@ export async function inspect(signal) {
     return await checkForwarding(listeners(stdout),()=>dedicatedHost(signal))
   }catch(e){
     if(e.code===1&&!e.stderr&&!e.stdout)return listeners('')
-    return {error:'无法核实初华的本机端口，未发送令牌'}
+    return {error:'无法核实云雀的本机端口，未发送令牌'}
   }
 }
 
@@ -83,7 +83,7 @@ function ticket(dir,file){
     return pin
   }finally{closeSync(fd)}
 }
-export function boundInventory(role,inventory=inspect,root=join(homedir(),'.polyphony-example/chuhua-qq')){
+export function boundInventory(role,inventory=inspect,root=join(homedir(),'.turncue-example/assistant-qq')){
   if(!['direct','group'].includes(role))throw Error('scope')
   function read(){
     const extra=role==='direct'?'direct-admin':'test-members'

@@ -11,7 +11,7 @@ const request=(text,opts={})=>stickerPlan({text,mode:deliveryMode(text,{stickers
 test('整句点单理解昵称、招呼、数量和后缀，连点四次不重图',()=>{
   let last
   const ids=new Set()
-  for(const text of ['小宝，你能给我发两张表情包吗','初华来俩表情包','发几个表情包给我看看呀','想看看你有哪些表情包']){
+  for(const text of ['小宝，你能给我发两张表情包吗','云雀来俩表情包','发几个表情包给我看看呀','想看看你有哪些表情包']){
     const {id,next,caption}=request(text,{last}).order
     assert.ok(id&&next&&id!==next&&caption,text)
     ids.add(id);ids.add(next)

@@ -5,10 +5,10 @@ import {createInterface} from 'node:readline'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
-const env={POLYPHONY_QQ_TIMINGS:'1',HOME:homedir(),PATH:'/usr/bin:/bin',LANG:'en_US.UTF-8'}
+const env={TURNCUE_QQ_TIMINGS:'1',HOME:homedir(),PATH:'/usr/bin:/bin',LANG:'en_US.UTF-8'}
 const base=new URL('../../',import.meta.url)
 const bundled=base.pathname.endsWith('/Contents/Resources/')
-const root=join(homedir(),'.polyphony-example/chuhua-qq')
+const root=join(homedir(),'.turncue-example/assistant-qq')
 
 export function privateFile(file){
   if(!['members.sqlite','usage.sqlite','direct.sqlite','line-history.sqlite','group-control.sqlite','friend-control.sqlite'].includes(file)&&

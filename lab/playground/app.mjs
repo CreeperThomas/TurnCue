@@ -102,7 +102,7 @@ function render(){
     el('warmLine').hidden=!['fine','touch'].includes(turn)
     el('warm').checked=p.banter;el('warm').disabled=p.stop
     el('nextDm').textContent=turn==='absent'?'从头看':'下一段'
-    el('dmContext').textContent=turn==='fine'?'上一句 · 初华问「今天忙不忙？还好嘛？」':
+    el('dmContext').textContent=turn==='fine'?'上一句 · 云雀问「今天忙不忙？还好嘛？」':
       turn==='touch'?'接着上一段「没事哦」，对方又回了两个字。':''
   }
   const inputs=previewInputs()
@@ -112,11 +112,11 @@ function render(){
   const valid=()=>playing===(p.until>stamp())&&JSON.stringify(previewInputs())===snapshot
   el('try').onclick=()=>sendPreview(valid)
   el('who').textContent=direct&&turn==='absent'?'状态':s.who
-  const mention=!s.room?'':el('other').checked?'@别的群友 ':group?'':'@初华 '
+  const mention=!s.room?'':el('other').checked?'@别的群友 ':group?'':'@云雀 '
   const message=group?groupScenes[el('groupScene').value].message:direct?dmScenes[turn][1]:
     scene==='game'&&playing?'晚上一起打游戏吗？':isVideo&&fileURL?'［自选短视频］':cases[scene][1]
   el('said').textContent=mention+message
-  el('speaker').textContent=group?d.reply?'草稿':'状态':'初华'
+  el('speaker').textContent=group?d.reply?'草稿':'状态':'云雀'
   el('answer').textContent=d.reply||(group?d.decision==='wait'?'等下一条消息':'跳过，不插话':
     direct?(d.kind==='待确认'?'暂不通过申请，不发私信。':'不发送消息。'):d.kind==='静默'?'不插话。':'只预览画面，暂不生成回复。')
   el('answer').parentElement.classList.toggle('quiet',!d.reply)

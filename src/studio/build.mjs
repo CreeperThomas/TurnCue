@@ -337,7 +337,7 @@ function postcard(moon) {
       </svg>
     </div>
     <p id="status" aria-live="polite"></p>
-    <p class="sign">初华<span>手书</span></p>
+    <p class="sign">云雀<span>手书</span></p>
   </article>
   <footer><p id="folio"></p><button id="action" aria-controls="paper">翻到背面</button></footer>`
 }
@@ -371,7 +371,7 @@ ${sky(moon)}
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
         <path d="M17 2a14 14 0 1 0 13 17A13 13 0 0 1 17 2"/>
         <g transform="translate(22 10)">${star}</g>
-      </svg>初华手记
+      </svg>云雀手记
     </div>
     <h1>${title}</h1>
     <p>${subtitle}</p>

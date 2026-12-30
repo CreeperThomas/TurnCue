@@ -62,7 +62,7 @@ test('未授权群聊、媒体摘要、伪造 URL 或账号字段不触发 Packy
   const {gw,keys,trace}=harness(t)
   for(const change of [
     x=>x.context.visualNote='隐去',x=>x.lines[0].id='a',x=>x.scope='group',
-    x=>x.lines[0].who='初华',x=>x.baseURL='https://example.org'
+    x=>x.lines[0].who='云雀',x=>x.baseURL='https://example.org'
   ]){
     const input=JSON.parse(req.body.input)
     change(input)
@@ -91,7 +91,7 @@ test('单次错误不重发、不切换线路、不回显，模型不符或缺�
   assert.equal(gw.usage().day,0)
 })
 test('新密钥、换地址、重绑、宽权限、符号链接均不能继承验收',t=>{
-  const root=mkdtempSync(join(tmpdir(),'chuhua-test-'))
+  const root=mkdtempSync(join(tmpdir(),'sample-test-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const scope=join(root,'direct-scope'),pin=join(root,'packy-sol.json')
   writeFileSync(scope,'1'.repeat(64),{mode:0o600})
@@ -127,7 +127,7 @@ test('拒绝地址内的密钥、参数、片段、明文外网和异常价格',
 import {catalog,models} from './packy-fixtures.mjs'
 const [astra,grok]=models
 test('Packy 的群聊、本人私聊分别授权 Astra 与 Sol，旧授权不能扩大模型范围',t=>{
-  const root=mkdtempSync(join(tmpdir(),'chuhua-grants-'))
+  const root=mkdtempSync(join(tmpdir(),'sample-grants-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const write=(file,content)=>writeFileSync(join(root,file),content,{mode:0o600})
   const auth=(scope,model,record=fake)=>checkRoute(record,scope,model,root)

@@ -50,7 +50,7 @@ function words(raw){
   if(typeof raw!=='string'||raw.length>320)return ''
   const line=raw.normalize('NFKC').replace(/\s/gu,'')
   if(stop.test(line.replace(/可不可以/gu,'')))return ''
-  return line.replace(/^小?初[华華](?:酱|同学)?[,~!、]*/u,'').replace(/[~!?。]+$/u,'')
+  return line.replace(/^小?[云雲]雀(?:酱|同学)?[,~!、]*/u,'').replace(/[~!?。]+$/u,'')
 }
 const battle=/^(?:请|你|来|能不能|可不可以|敢不敢|和我|跟我|一起|陪我|继续|再|快)*(?:斗(?:个|一?场|一?轮|一?波|一?次)?图|斗图(?:大战|挑战|一轮|一下|一局|一把|来一张)|接图|接招|用表情包(?:回我|接招|接梗)|(?:看图|看这张图|看完|按这张图|给我)?回我?一?[张个]?表情包)[吧呀啦吗嘛啊呗喽]*$/u
 const orderPrefix=/^(?:请|你|能不能|可不可以|我?想[看要]|给我|给|来|再来(?!一局)|换|发|送|整|回|一?[个张]|一只|可爱|随机|搞笑|的|[,~!])*/u

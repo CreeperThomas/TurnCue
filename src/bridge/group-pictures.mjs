@@ -4,7 +4,7 @@ import {serverAnswer} from '../spend/search.mjs'
 // Never keep event payloads, URLs or decoded bytes here.
 const reference=/(?:上[一两二三]?|刚才那?|刚刚那?|第[一二三123]|这[一两二三几]?|那[一两二三几]?)张(?!票|纸|桌)|(?:刚才|刚刚|上面|之前|我刚?发)(?:我)?(?:发的?|的|那组)?(?:截图|照片|图)|这组图|这幅画|这图|(?:图(?:片)?|照片|截图)[上里中]|看(?:一下|看)?(?:图片|截图|照片|图)(?:$|[?。!呀啊吧~])/u
 const detail=/[左右][上下]角|[左右](?:边|侧|面)|[上下]面那个|第[一二三123]个|放大|画面|角落|中间那|看清|图标|配色|读字|这(?:个|只|件)?是(?:什么|啥|谁)|这[个只件]呢/u
-const name=/^(?:(?:喂|欸|诶|哎|嘿|嗨|你好)[~!,。?、\s]*)?小?初[华華](?:酱|同学|姐姐?)?(?:$|[\s~,!?.。…、呀啊呢你我能可有要会来帮好怎猜快选看喜请还真给问]|说说|觉得呢|是不是)/u
+const name=/^(?:(?:喂|欸|诶|哎|嘿|嗨|你好)[~!,。?、\s]*)?小?[云雲]雀(?:酱|同学|姐姐?)?(?:$|[\s~,!?.。…、呀啊呢你我能可有要会来帮好怎猜快选看喜请还真给问]|说说|觉得呢|是不是)/u
 const locator=(source,at)=>({source:source.source,time:source.stamp,at,...(source.reply?{reply:source.reply}:{})})
 const expired=(ms,start,ttl)=>ms<start||ms-start>=ttl
 export function groupPictures({extra,permitted,contextual=permitted,now}){

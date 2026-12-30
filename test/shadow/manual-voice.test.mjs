@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compose} from '../../src/shadow/chuhua.mjs'
+import {compose} from '../../src/shadow/compose.mjs'
 
 const all={short:true,casual:true,tilde:true,aside:true,playful:true,quote:true,picture:true,split:true}
 async function capture(cadence,{text='这把谁赢呀',context={},hint={},style='open',
@@ -8,7 +8,7 @@ async function capture(cadence,{text='这把谁赢呀',context={},hint={},style=
   let body
   await compose({scope,engagement:scope==='group'?engagement:undefined,context,style,
     orientation:{newcomer:false,...hint,cadence},
-    lines:[...(previous?[{who:'初华',self:true,at:false,ms:1000,text:previous}]:[]),
+    lines:[...(previous?[{who:'云雀',self:true,at:false,ms:1000,text:previous}]:[]),
       {who:'群友1',at:engagement==='direct',ms:2000,text}],
     complete:async request=>{body=request.body}})
   assert.ok(body)

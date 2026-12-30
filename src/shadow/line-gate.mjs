@@ -28,7 +28,7 @@ const comicPayoff=/(?:就|从此|直接|岂不).{0,9}(?:无限|永久|永远|白
 export function eligibleForQuip(text,rows,now){
   if(typeof text!=='string'||text.length>96||/[\p{C}\p{Zl}\p{Zp}]/u.test(text)||
     !Array.isArray(rows)||!Number.isSafeInteger(now)||now<0)return false
-  const line=compact(text).replace(/(?:[🤣😂😏😎😅]|\[坏笑\])+$/gu,'').replace(/^小?初[华華](?:同学|酱)?[呀啊~,!]*/u,'')
+  const line=compact(text).replace(/(?:[🤣😂😏😎😅]|\[坏笑\])+$/gu,'').replace(/^小?[云雲]雀(?:同学|酱)?[呀啊~,!]*/u,'')
   if(!/^(?:我|把|只要|要不我)[\p{Script=Han}0-9,!~。()…]{8,90}$/u.test(line)||
     /\d{4}|(?:帮|替|给|让).{1,4}(?:出头|报仇)/u.test(line)||
     question.test(line)||directedElsewhere.test(line)||offLimits(line))return false

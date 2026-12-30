@@ -11,7 +11,7 @@ import {solModel,dailyModel} from '../core/models.mjs'
 const exec=promisify(execFile)
 const check=value=>{if(!value)throw Error('Packy unavailable')}
 const hash=data=>createHash('sha256').update(data).digest('hex')
-export const packyHome=join(homedir(),'.polyphony-example/chuhua-qq')
+export const packyHome=join(homedir(),'.turncue-example/assistant-qq')
 export const packyModels=Object.freeze([dailyModel.id,solModel.id])
 export const packyCatalog='https://www.packyapi.ai/api/pricing'
 
@@ -53,7 +53,7 @@ export function parseRecord(value){
 export async function readPacky(signal){
   try{
     const {stdout}=await exec('/usr/bin/security',[
-      'find-generic-password','-s','Polyphony.Example.Packy','-a','api-key','-w'
+      'find-generic-password','-s','TurnCue.Example.Packy','-a','api-key','-w'
     ],{timeout:12_000,maxBuffer:8192,signal,env:{PATH:'/usr/bin:/bin'}})
     return parseRecord(JSON.parse(stdout))
   }catch{throw Error('Packy keychain unavailable')}

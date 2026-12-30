@@ -33,7 +33,7 @@ function scene(){
 }
 
 test('确认同群旧引用后只接新发的问候，不合成点名、原话或可重复使用的回执',()=>{
-  for(const text of ['你好？','Hello?','hello ？','hello，在吗？','初华你好呀','你是龙吗？','？']){
+  for(const text of ['你好？','Hello?','hello ？','hello，在吗？','云雀你好呀','你是龙吗？','？']){
     const chat=conversation()
     const turn={who:'群友1',ms:1000,text,at:false}
     const plan=chat.consider(turn,'-841',{},undefined,true,true)
@@ -47,7 +47,7 @@ test('确认同群旧引用后只接新发的问候，不合成点名、原话�
 })
 
 test('正文中间带名字不会盖掉真实点名或已确认的引用',()=>{
-  for(const text of ['你是初华吗？','原来是初华呀，小龙真可爱','今天想找小初華聊一会儿','小龙初华，在吗？']){
+  for(const text of ['你是云雀吗？','原来是云雀呀，小龙真可爱','今天想找小雲雀聊一会儿','小龙云雀，在吗？']){
     for(const via of ['at','old','both','recent']){
       const chat=conversation()
       const reply=via==='at'?undefined:'12'
@@ -62,14 +62,14 @@ test('正文中间带名字不会盖掉真实点名或已确认的引用',()=>{
     }
   }
 })
-test('文字提到初华没有提问权限，结构化点名也不覆盖明确转述、转向、停聊',()=>{
-  for(const text of ['初华说的对','昨天初华说她很困','他问初华去哪了','小林，你见过初华吗？','我不是在问你，初华','不要再回复初华了']){
+test('文字提到云雀没有提问权限，结构化点名也不覆盖明确转述、转向、停聊',()=>{
+  for(const text of ['云雀说的对','昨天云雀说她很困','他问云雀去哪了','小林，你见过云雀吗？','我不是在问你，云雀','不要再回复云雀了']){
     for(const at of [true,false]){
       const row={who:'群友1',ms:2000,text,at}
       assert.equal(conversation().consider(row,at?undefined:'12',{},undefined,false,!at).kind,undefined,text)
     }
   }
-  for(const text of ['我看到初华上线了','原来是初华呀','初华的头像是龙']){
+  for(const text of ['我看到云雀上线了','原来是云雀呀','云雀的头像是龙']){
     const row={who:'群友1',ms:1000,text,at:false}
     assert.equal(conversation().consider(row).kind,undefined,text)
     assert.equal(conversation().consider(row,'12').kind,undefined,text)
@@ -109,7 +109,7 @@ test('两段首字母只消除明确点名或已核验回复中的昵称歧义',
 
 test('旧引用不借用在途草稿、最近聊天或他人原话，当前回执仍按实有的内容接话',()=>{
   const chat=conversation()
-  const first=chat.consider({who:'群友1',ms:0,text:'初华，选红色还是蓝色'})
+  const first=chat.consider({who:'群友1',ms:0,text:'云雀，选红色还是蓝色'})
   assert.ok(chat.confirmed(first,'我选红色','1',2500))
   const next=chat.consider({who:'群友2',ms:3000,text:'我也喜欢红色'},'1')
   assert.ok(chat.confirmed(next,'红色更显眼','2',5500))
@@ -125,11 +125,11 @@ test('安静期内同一位群友转向全群邀约，不接成追问，也不�
   for(const line of ['今晚有没有人打游戏','今晚有人打游戏吗？','今天谁要一起开黑？',
     '还有谁打游戏','谁还想再来一局','那，周末有人一起玩吗？','大家还想再来吗']){
     const {say,sent}=scene()
-    say('初华，你选哪种颜色？','direct',{restrained:true})
+    say('云雀，你选哪种颜色？','direct',{restrained:true})
     sent('我选海棠红')
     say(line,'skip',{restrained:true})
     say('我也来','skip')
-    say('为什么？','direct',{reply:'1',restrained:true,lines:['初华，你选哪种颜色？','我选海棠红','为什么？']})
+    say('为什么？','direct',{reply:'1',restrained:true,lines:['云雀，你选哪种颜色？','我选海棠红','为什么？']})
   }
 })
 test('安静期不缓存公开备选项，结束后新征询只带新消息',()=>{
@@ -139,7 +139,7 @@ test('安静期不缓存公开备选项，结束后新征询只带新消息',()=
 })
 test('安静期保留直接点名、正常问答和引用，默认模式不变',()=>{
   const {say,sent}=scene()
-  say('初华，谁是凶手？','direct',{restrained:true})
+  say('云雀，谁是凶手？','direct',{restrained:true})
   sent('我猜是管家')
   say('还有谁是嫌疑人？','follow',{restrained:true})
   sent('司机也可疑')
@@ -154,7 +154,7 @@ test('安静期保留直接点名、正常问答和引用，默认模式不变',
 
 test('介绍回执允许临时引用，不默认指定聊天对象，不增加熟悉度，旁人退出后仍能引用',()=>{
   const chat=conversation()
-  const intro='我是初华，新来的 AI～'
+  const intro='我是云雀，新来的 AI～'
   const row={who:'群友1',text:'你从哪里来的呀',ms:1500}
   assert.ok(chat.introduced(intro,'100',1000))
   assert.equal(chat.introduced('重复','100',1100),false)
@@ -172,19 +172,19 @@ test('介绍回执允许临时引用，不默认指定聊天对象，不增加�
 })
 test('连续接招、反杀和认输都围绕本轮，等到纯表情和散场就停',()=>{
   const {say,sent}=scene()
-  say('初华接招','direct')
+  say('云雀接招','direct')
   sent('这把押蓝门')
   say('这回，你猜错了','follow')
   sent('等等，我还剩一条线索')
   say('蓝门后面是镜子','follow')
   say('你被我反杀啦，服不服？','follow',{lines:[
-    '初华接招','这把押蓝门','这回，你猜错了','等等，我还剩一条线索',
+    '云雀接招','这把押蓝门','这回，你猜错了','等等，我还剩一条线索',
     '蓝门后面是镜子','你被我反杀啦，服不服？'
   ]})
   sent('服了，连线索都是你留的')
   say('🤣🤣','skip')
   say('还敢不敢','skip')
-  say('初华再来一局','direct',{lines:['初华再来一局']})
+  say('云雀再来一局','direct',{lines:['云雀再来一局']})
   sent('这次换我出题')
   say('今天先玩到这吧','skip')
   say('怎么不说话','skip')
@@ -192,11 +192,11 @@ test('连续接招、反杀和认输都围绕本轮，等到纯表情和散场�
 
 test('旁人的一句笑声也能消除默认对话对象，引用只恢复本人那条话题',()=>{
   const {say,sent}=scene()
-  say('初华，你押哪边','direct')
+  say('云雀，你押哪边','direct')
   sent('左边')
   say('哈哈哈','skip',{who:'群友2'})
   say('你又输了','skip',{known:false})
-  say('这波反杀怎么样','direct',{reply:'1',lines:['初华，你押哪边','左边','这波反杀怎么样']})
+  say('这波反杀怎么样','direct',{reply:'1',lines:['云雀，你押哪边','左边','这波反杀怎么样']})
   sent('被你算到了')
   say('你俩继续，我观战','skip',{known:false})
   say('吃醋了？','skip')
@@ -204,15 +204,15 @@ test('旁人的一句笑声也能消除默认对话对象，引用只恢复本�
 
 test('隐含追问有人抢先接住就取消，真正点名的问题仍保留',()=>{
   const {say,sent,cancelled}=scene()
-  say('初华，猜猜这个谜底','direct')
+  say('云雀，猜猜这个谜底','direct')
   say('路过一下','keep',{who:'群友2'})
   sent('是月亮吗？')
   say('还差一点','follow')
   say('我猜是月饼！','skip',{who:'群友2'})
   cancelled()
   say('猜对了','skip')
-  say('初华，刚才那个谜底还记得吗','direct',{lines:[
-    '初华，猜猜这个谜底','是月亮吗？','初华，刚才那个谜底还记得吗'
+  say('云雀，刚才那个谜底还记得吗','direct',{lines:[
+    '云雀，猜猜这个谜底','是月亮吗？','云雀，刚才那个谜底还记得吗'
   ]})
 })
 
@@ -263,20 +263,20 @@ test('主动插话等待时仍检查后续内容和群里是否热闹，模型�
   say('来个谜语','join',{after:12000})
   decline()
   say('讲个笑话','skip',{after:40000})
-  say('初华，来一道题','direct')
+  say('云雀，来一道题','direct')
 })
 
 test('表情和接梗指令需在喊她或续聊，同款连发只排一次',()=>{
-  for(const line of ['初华斗图','初华整张表情包','初华整张反杀的表情包','初华，接招','初华接图','初华服不服',
-    '初华整张全员凶手的表情包','初华全员凶手.png（叉腰']){
+  for(const line of ['云雀斗图','云雀整张表情包','云雀整张反杀的表情包','云雀，接招','云雀接图','云雀服不服',
+    '云雀整张全员凶手的表情包','云雀全员凶手.png（叉腰']){
     const {say}=scene()
     say(line,'direct',{known:true})
   }
   const {say,sent}=scene()
-  say('初华斗图输了','skip')
+  say('云雀斗图输了','skip')
   say('斗图','skip')
-  say('初华斗图','direct')
-  say('初华斗图！','keep')
+  say('云雀斗图','direct')
+  say('云雀斗图！','keep')
   sent('接招')
   say('斗图','skip')
   say('再来张表情包','follow')
@@ -299,7 +299,7 @@ test('旁人明确提及别人被提前拦截，也会中断隐含接话，保�
 
 test('提前拦截保留已经接住的明确追问，参与忙碌判断',()=>{
   const chat=conversation(),who='群友1'
-  const start=chat.consider({who,ms:0,text:'初华猜谜吗'})
+  const start=chat.consider({who,ms:0,text:'云雀猜谜吗'})
   assert.equal(chat.interrupt('群友2',500),false)
   assert.equal(chat.confirmed(start,'我猜是风','1',3000),true)
   const follow=chat.consider({who,ms:4000,text:'还有别的吗'})
@@ -319,7 +319,7 @@ test('明确点名的大笑可以互动，普通笑声和仅确认的短句可�
     assert.equal(plan.kind,'direct')
     assert.equal(chat.confirmed(plan,'噗',String(ms),ms+=2500),true)
     assert.equal(chat.consider({who:'群友1',text,ms:ms+=500}).kind,undefined)
-    assert.equal(chat.consider({who:'群友1',text:'初华，'+text,ms:ms+=500}).kind,'direct')
+    assert.equal(chat.consider({who:'群友1',text:'云雀，'+text,ms:ms+=500}).kind,'direct')
   }
   for(const text of ['嗯','好的','收到','哈哈'])
     assert.equal(chat.consider({who:'群友1',text,at:true,ms:ms+=500}).kind,undefined)
@@ -341,10 +341,10 @@ test('公开求助临时改成暖场，从头等待且不夹带旧话题，要�
   say('大家安静一下','skip')
 })
 
-test('接梗时区分本人出题和旁人输赢，不把同一个话题当作在叫初华',()=>{
+test('接梗时区分本人出题和旁人输赢，不把同一个话题当作在叫云雀',()=>{
   for(const line of ['小周被反杀了','他昨晚也输了','楼上猜得对','小周接招']){
     const {say,sent}=scene()
-    say('初华我来出题','direct')
+    say('云雀我来出题','direct')
     sent('那我来猜')
     say('先给你两个线索','follow')
     sent('好，我听着')
@@ -373,7 +373,7 @@ test('大群旁聊不累积授权查询，最后一条可引用消息过期后�
     assert.equal(chat.consider(row,undefined,{},current).kind,undefined)
   }
   assert.equal(checks,0)
-  const row={who:'群友501',text:'初华猜个谜吗',ms:2510000}
+  const row={who:'群友501',text:'云雀猜个谜吗',ms:2510000}
   const plan=chat.consider(row,undefined,{},current)
   assert.ok(chat.confirmed(plan,'好呀','1',row.ms+2500))
   assert.ok(chat.addressed({...row,ms:row.ms+122499},'1'))
@@ -413,7 +413,7 @@ test('保留待补充选项与短期熟悉度的授权，撤回后不再使用',
   const join=chat.consider(row(500,'大家觉得呢'))
   assert.deepEqual(join.history.map(line=>line.text),['大家觉得呢'])
   active=true
-  for(const [index,text] of ['初华，猜一猜','再猜一次','你又猜错啦'].entries()){
+  for(const [index,text] of ['云雀，猜一猜','再猜一次','你又猜错啦'].entries()){
     const ms=3000*(index+1)
     const plan=say(ms,text)
     assert.equal(plan.kind,index?'follow':'direct')

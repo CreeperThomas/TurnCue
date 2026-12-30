@@ -9,7 +9,7 @@ import {fresh,record,recent,localView} from './relation.mjs'
 
 const actorId = s => typeof s === 'string' && /^[1-9]\d{0,19}$/.test(s)
 const group = /^G:[1-9]\d{0,19}$/
-export const quiet = /^(?:(?:小?初华|初華)[，,\s]*)?(?:请)?(?:你)?(?:先)?(?:闭嘴|(?:别|不要)(?:再)?(?:理我|回我|回复我|打扰我|跟我说话|和我说话|说话|烦我))(?:了|啦|吧)?[。！!，,～~\s]*$/u
+export const quiet = /^(?:(?:小?云雀|雲雀)[，,\s]*)?(?:请)?(?:你)?(?:先)?(?:闭嘴|(?:别|不要)(?:再)?(?:理我|回我|回复我|打扰我|跟我说话|和我说话|说话|烦我))(?:了|啦|吧)?[。！!，,～~\s]*$/u
 // Skip playacting, corrections and isolated gestures. A real back-and-forth
 // earns the same credit regardless of tone. No intimacy is inferred.
 const nonEvidence = /^(?:["“‘「『（(]|[他她]说|(?:亲亲|抱抱|摸摸)[~～！!。]*$)|角色设定|假装|台词|想象|扮演|不喜欢|不再喜欢|没有一起|没一起/u

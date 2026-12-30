@@ -86,7 +86,7 @@ export async function runDirect(input,external,report,drivers={}){
         }
         usageAt=Date.now()
       }
-      if(!data.ready)emit('waiting','等候初华小号的在线心跳')
+      if(!data.ready)emit('waiting','等候云雀小号的在线心跳')
       else emit('ready',inFlight?'已提交，等待 QQ 回执':totals.stopped?
         '本人已停聊，等待恢复指令':reasons.has(data.reason)&&(!data.reason.startsWith('Sol ')||totals.model===solModel.id)?data.reason:featuresActive())
     }catch{failure()}

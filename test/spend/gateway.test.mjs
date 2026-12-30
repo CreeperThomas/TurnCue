@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compose} from '../../src/shadow/chuhua.mjs'
+import {compose} from '../../src/shadow/compose.mjs'
 import {openGateway} from '../../src/spend/gateway.mjs'
 
 import {key,directory,responses,chat,models,catalog,grokKey,hubCatalog,hubPrices} from './packy-fixtures.mjs'

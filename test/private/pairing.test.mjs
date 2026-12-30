@@ -5,7 +5,7 @@ import {stickerDraft} from '../../src/private/stickers.mjs'
 import {savedTitle} from '../../src/private/saved.mjs'
 
 const close={familiar:true,regular:true}
-test('按已审查回复里初华自己的反应配图，分清谁赢了、谁看穿了谁',()=>{
+test('按已审查回复里云雀自己的反应配图，分清谁赢了、谁看穿了谁',()=>{
   for(const [text,draft,expected] of [
     ['这回总算过了','好耶！这回总算过关啦','yay'],
     ['我赢啦','替你高兴，终于把最后一关磨过去了！','yay'],
@@ -38,7 +38,7 @@ test('按已审查回复里初华自己的反应配图，分清谁赢了、谁�
 })
 
 test('亲近和玩笑偏好分开，轻微吃醋还需要对方本人直接问起',()=>{
-  const line='初华，你是不是吃醋啦？',reply='有一点点呀，你特地过来问这一句，我又有点开心了'
+  const line='云雀，你是不是吃醋啦？',reply='有一点点呀，你特地过来问这一句，我又有点开心了'
   assert.equal(pairSticker(line,reply,close),'qq21')
   assert.equal(pairSticker(line,'哼，我就有一点点酸啦',close),'qq21')
   assert.equal(pairSticker(line,'我有一点事想告诉你',close),null)

@@ -10,7 +10,7 @@ const mac = {skip: process.platform !== 'darwin'}
 
 // Install a miniature copy. No test hook or source-loading API in the runner.
 async function fixture(t, body, {brokenPolicy=false} = {}) {
-  const dir = mkdtempSync(join(tmpdir(),'polyphony 沙箱-'))
+  const dir = mkdtempSync(join(tmpdir(),'turncue 沙箱-'))
   t.after(() => rmSync(dir,{recursive:true,force:true}))
   mkdirSync(join(dir,'sandbox'))
   mkdirSync(join(dir,'studio'))

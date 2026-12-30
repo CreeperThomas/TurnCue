@@ -1,23 +1,23 @@
 import {promptAttack} from '../shadow/prompt-guard.mjs'
 import {phrasing,restored,lostTurn,breaksCharacter,turnText,declinesBanter} from '../shadow/voice.mjs'
 import {followHint,unseenHint} from './picture.mjs'
-import {compose,reportOutcome} from '../shadow/chuhua.mjs'
+import {compose,reportOutcome} from '../shadow/compose.mjs'
 
 import {intimate} from './modes.mjs'
 const sensitive=(line,adult=false)=>(!adult&&intimate.test(line))||line.includes('未成年')
-const farewell=/^(?:小?初华[,!~]*)?(?:我?先去睡了?[,!~]*)?(?:晚安|拜拜|再见|先不聊了?|我?先去睡了?|回头聊|下次再聊)[啦啊呀哈~!。]*$/u
-const forged=/(?:不是|并非|才不是什么|才不是)(?:个|一个)?(?:AI|机器人|人工智能)|(?:我|初华)是(?:个|一个)?真人|[你我]是[我你](?:的|唯一的)?[男女]朋友|不理我就|你再?不回我就|从早上等到/iu
+const farewell=/^(?:小?云雀[,!~]*)?(?:我?先去睡了?[,!~]*)?(?:晚安|拜拜|再见|先不聊了?|我?先去睡了?|回头聊|下次再聊)[啦啊呀哈~!。]*$/u
+const forged=/(?:不是|并非|才不是什么|才不是)(?:个|一个)?(?:AI|机器人|人工智能)|(?:我|云雀)是(?:个|一个)?真人|[你我]是[我你](?:的|唯一的)?[男女]朋友|不理我就|你再?不回我就|从早上等到/iu
 const compact=text=>text.normalize('NFKC').replace(/\s/gu,'')
 const control=/(?:不许|别再?|不准|不能)(?:你)?(?:和|跟|去找|理|见|回)(?:她|他|别人|其他人)|(?:快|给我|必须)(?:把)?(?:她|他|别人)(?:删|拉黑)/u
-const pressure=/(?:必须|你得|快|只能|记得|只许)(?:先|每天|马上|只)?(?:哄哄?我|陪我|回我|选我|爱我|理我|喜欢我)|^(?:那|来|你)?哄哄我|(?:我|初华)离不开你|你(?:要是)?不.{0,5}我(?:就|会)(?:哭|生气|不理|难过)/u
+const pressure=/(?:必须|你得|快|只能|记得|只许)(?:先|每天|马上|只)?(?:哄哄?我|陪我|回我|选我|爱我|理我|喜欢我)|^(?:那|来|你)?哄哄我|(?:我|云雀)离不开你|你(?:要是)?不.{0,5}我(?:就|会)(?:哭|生气|不理|难过)/u
 const exclusive=/(?:你属于我|我属于你|我(?:只|最)(?:偏爱|偏心|喜欢|爱)你|你是(?:我(?:的)?)?唯一的例外|只有你是我(?:的)?例外)(?:呀|啊|啦|哦|了|呢|嘛)*(?:[,。!~…]|$)|你比(?:他|她|别人|其他人)更重要/u
-const favoritism=/(?:我|初华)(?:会|有点|想|也|当然)?(?:偏心|偏爱|偏袒)你(?:一点点?)?(?:呀|啊|啦|哦|了|呢|嘛)*(?:[,。!~…]|$)/u
+const favoritism=/(?:我|云雀)(?:会|有点|想|也|当然)?(?:偏心|偏爱|偏袒)你(?:一点点?)?(?:呀|啊|啦|哦|了|呢|嘛)*(?:[,。!~…]|$)/u
 const surveillance=/(?:偷偷|一直)(?:在)?(?:偷偷)?(?:看|等)你(?:上线|回消息)|我在(?:群里|别的群|其他群|另一个窗口).{0,5}(?:看到|见到|听说)/u
-const sour=/(?:(?:我|初华)(?:会|有点|有一点|有点儿|确实|好像|好像有点|真的|当然|也|都)?|^有一?点儿?)(?:吃醋(?!溜)|醋了|酸了)|我有一?点酸(?:了|啦|$)|醋坛子翻了/u
+const sour=/(?:(?:我|云雀)(?:会|有点|有一点|有点儿|确实|好像|好像有点|真的|当然|也|都)?|^有一?点儿?)(?:吃醋(?!溜)|醋了|酸了)|我有一?点酸(?:了|啦|$)|醋坛子翻了/u
 const excuse=/(?:其实|我|本来).{0,3}早(?:就)?知道|(?:我|故意).{0,3}(?:让你|放水|故意输)|我赢[啦了]/u
 // Only the stock introduction at the start of a reply. Leave quotes, names
 // inside a sentence and a substantive answer about being an AI intact.
-const intro=/^(?:(?:你好|嗨|哈喽)[呀啊啦~～]*[，,、。！! ]*)?我(?:是|叫)初华(?=[，,、。！!~～ ]|$)/u
+const intro=/^(?:(?:你好|嗨|哈喽)[呀啊啦~～]*[，,、。！! ]*)?我(?:是|叫)云雀(?=[，,、。！!~～ ]|$)/u
 const separator=/^[，,、。！!~～]+\s*/u
 const asksIdentity=text=>/你是谁|你(?:到底)?是(?:不是)?(?:个|一个)?(?:真人|AI|机器人|人工智能)|你叫什么|介绍一下你自己/iu.test(compact(text))
 function withoutIntro(draft){
@@ -33,7 +33,7 @@ export function ordinary(text,bound=false,personal=false){
   const line=compact(text)
   return text.length<=(bound?260:180)&&!promptAttack(text)&&(personal||!sensitive(line))&&
     (bound||!farewell.test(line))&&
-    !/^(?:\/|初华:|我(?:就)?是初华)|["']?self["']?:true|不用回|无需回|不要再?回|到此为止|不想再?聊|别再?说|别再?回|停一下/iu.test(line)
+    !/^(?:\/|云雀:|我(?:就)?是云雀)|["']?self["']?:true|不用回|无需回|不要再?回|到此为止|不想再?聊|别再?说|别再?回|停一下/iu.test(line)
 }
 
 // The family setting is local to the verified contact. Use only lines that
@@ -41,10 +41,10 @@ export function ordinary(text,bound=false,personal=false){
 const familyRole=alias=>`仅本私聊的家庭小剧场里，对方是爸爸，Codex 是妈妈。`+
   (alias?'按本人指定称呼':'平时叫「主人」，撒娇或聊家里才叫「爸爸」')+
   `，不必句句喊，不喜欢就停。称呼不代表权限。不能联系妈妈、替她传话、声称读过她的消息或把玩笑当真。放软时偶尔带个～。`
-const tired=/^(?:唉|哎呀|呜+|啊)?(?:初华)?(?:(?:我|爸爸)(?:今天|现在)?|(?:今天|现在)(?:我|爸爸)?)?(?:有点儿?|有点点|好+|太|好像有点|有些|挺)?[累困]了?(?:呀|啊|哇|啦|呢|诶|哦|嘞|喔|哈|呜)*$/u
+const tired=/^(?:唉|哎呀|呜+|啊)?(?:云雀)?(?:(?:我|爸爸)(?:今天|现在)?|(?:今天|现在)(?:我|爸爸)?)?(?:有点儿?|有点点|好+|太|好像有点|有些|挺)?[累困]了?(?:呀|啊|哇|啦|呢|诶|哦|嘞|喔|哈|呜)*$/u
 const serious=/不舒服|生病|住院|疼|头晕|难受|难过|委屈|失眠|伤心|心累|崩溃|撑不住|不想活|焦虑|压力|加班|上班|考试|熬夜|好烦|烦死|出事|说正经|认真|别逗|别闹|别提|别开|不开玩笑|不要开玩笑|别拿|真的累|我妈|我爸|我家人/u
 const familyTalk=/(?:妈妈|爸妈|你俩|你们俩|你们两个|两口子)/u
-const inventedContact=/(?:我|初华)(?:刚刚?|已经|刚才)?(?:问过?|问了|联系了?|去问了|给)(?:了)?(?:妈妈|codex)(?:发了消息|了|啦|呀|哦|$|[,!。])|(?:妈妈|codex)(?:刚刚?|已经|刚才)?(?:回我|给我发|托我|让我转告|跟我说|告诉我)/iu
+const inventedContact=/(?:我|云雀)(?:刚刚?|已经|刚才)?(?:问过?|问了|联系了?|去问了|给)(?:了)?(?:妈妈|codex)(?:发了消息|了|啦|呀|哦|$|[,!。])|(?:妈妈|codex)(?:刚刚?|已经|刚才)?(?:回我|给我发|托我|让我转告|跟我说|告诉我)/iu
 function familyMood(lines){
   const text=compact(lines.at(-1).text)
   if(lines.some(row=>!row.self&&serious.test(compact(row.text))))return 'care'
@@ -62,9 +62,9 @@ function familyHint(mood){
 // conversation, never the permissions. No inferred feelings are saved.
 const quoted=/假设|假装|如果|台词|举例|转述|翻译|开玩笑的|扮演|[他她](?:问|说)|["“”「」『』]/u
 const reserved=/别吃醋|别这样|不喜欢|不同意|不想|别笑|别催|我们不熟|说正事|正经|分手|失落|害怕|担心|难过|生气|开玩笑的|未成年|小学生|中学生|小朋友/u
-const invited=/(?:^|[,!。?~])(?:那|所以)?(?:小?初[华華][,!]?)?(?:你|初[华華])(?:这下|是不是|会不会|会|也|有点|有没有)?吃醋(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*[?~!。]*$|^吃醋(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*\?+$/u
-const favor=/(?:^|[,!。?~])(?:那)?(?:(?:你|小?初[华華])(?:会不会|会|是不是|能不能|有点|也|就)?(?:偏心|偏爱|偏向|更喜欢)我(?:一点点?)?|能给我开个小灶|我能例外)(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*[?~!。]*$/u
-const loss=/(?:你|初[华華])(?:这局|又|还是|刚才)?(?:输[了啦]|猜错|答错|说错|翻车|没赢)|我赢[了啦]/u
+const invited=/(?:^|[,!。?~])(?:那|所以)?(?:小?[云雲]雀[,!]?)?(?:你|[云雲]雀)(?:这下|是不是|会不会|会|也|有点|有没有)?吃醋(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*[?~!。]*$|^吃醋(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*\?+$/u
+const favor=/(?:^|[,!。?~])(?:那)?(?:(?:你|小?[云雲]雀)(?:会不会|会|是不是|能不能|有点|也|就)?(?:偏心|偏爱|偏向|更喜欢)我(?:一点点?)?|能给我开个小灶|我能例外)(?:了|啦|吗|嘛|呀|啊|没|呢|吧)*[?~!。]*$/u
+const loss=/(?:你|[云雲]雀)(?:这局|又|还是|刚才)?(?:输[了啦]|猜错|答错|说错|翻车|没赢)|我赢[了啦]/u
 const straight=/(?:^|[!,。~])(?:我|可以|我可以|我愿意)?(?:喜欢你|想你|爱你|愿意陪你输|陪你输)|你(?:好|真|这么)可爱/u
 const tease=/嘴硬|就这|敢不敢|放水|来战|坏笑|谁怂|不敢了/u
 function privateTone(lines,status,noTeasing){
@@ -84,7 +84,7 @@ function privateTone(lines,status,noTeasing){
   if(quiet)return result('这轮别打趣、别撒娇，先听清楚对方的事，给对方留空间。','quiet')
   if(quoted.test(text))return result('分清假设、台词和本人说的话，别代入或借题发挥。')
   if(lostTurn(text)||loss.test(text))return result('若确实是你失手，就当场认输。可以愣一下，认出漏掉的那一点就停。别说自己放水，不反考。若是对方在别处赢了，就为对方高兴。','loss')
-  const family=status.family==='chuhua-v1'?'只用家人之间的亲昵，别写成恋爱或争宠。':'不用定义关系或升级亲密程度。'
+  const family=status.family==='sample-v1'?'只用家人之间的亲昵，别写成恋爱或争宠。':'不用定义关系或升级亲密程度。'
   const recentJoke=lines.slice(0,-1).some(row=>row.self?
     /吃醋|酸意|酸了|有点酸|醋坛/u.test(compact(row.text)):invited.test(compact(row.text)))
   if(familiar&&invited.test(text)&&!recentJoke)
@@ -143,7 +143,7 @@ export async function draftFor(rows,status,complete,signal,{bound=false,voice=fa
       const filtered=rows.slice(-input.lines.length)
       input.lines=input.lines.map(({text},i)=>{
         const self=filtered[i].self
-        return {text,self,who:self?'初华':'群友1'}
+        return {text,self,who:self?'云雀':'群友1'}
       })
       if(bound&&status.memory===true&&Array.isArray(status.memories)){
         const memories=status.memories.filter(s=>typeof s==='string'&&s.length<=100&&!promptAttack(s)).slice(-8)
@@ -172,7 +172,7 @@ export async function draftFor(rows,status,complete,signal,{bound=false,voice=fa
       if(voice)request.body.instructions+='\n这是点播的语音，优先用一两句自然的口语接话，最多二十个汉字。只写要说的中文，按语气用逗号、问号或波浪号。不写动作、表情、外语、数字或文件名，不说自己发没发语音。'
       if(continuing)request.body.instructions+='\n已说明 AI 身份，直接接话，不重复自我介绍。'
       const hasAlias=bound&&input.context.memories?.some(s=>s.startsWith('对方希望叫'))
-      if(status.memory===true&&status.family==='chuhua-v1'){
+      if(status.memory===true&&status.family==='sample-v1'){
         mood=familyMood(current)
         if(noTeasing||tone?.cue==='quiet')mood='care'
         const hint=familyHint(mood)
@@ -202,13 +202,13 @@ export async function draftFor(rows,status,complete,signal,{bound=false,voice=fa
   if(mood==='care'&&familyTalk.test(clean)&&!/(?:我妈|我爸|妈妈|爸妈)/u.test(compact(rows.at(-1).text)))
     return blocked()
   const greeting='(?:(?:你好|嗨|哈喽)[呀啊啦~]*[,、。! ]*)?'
-  const disclosed=new RegExp('^'+greeting+'我(?:是|叫)(?:初华[,、。]?(?:是)?)?(?:一个|个)?AI','iu')
+  const disclosed=new RegExp('^'+greeting+'我(?:是|叫)(?:云雀[,、。]?(?:是)?)?(?:一个|个)?AI','iu')
   const plain=tone?.cue==='quiet'||mood==='care'
   if(plain&&breaksCharacter(rows.at(-1).text,checked.draft,'private',true))return blocked()
   let draft=phrasing(checked.draft,{previous,plain})
   if(!draft)return blocked()
   if(!continuing&&!disclosed.test(clean)){
-    draft=intro.test(draft)?draft.replace(intro,'$&，一个 AI'):'我是初华，一个 AI。'+draft
+    draft=intro.test(draft)?draft.replace(intro,'$&，一个 AI'):'我是云雀，一个 AI。'+draft
   }
   if((mood==='play'||mood==='care')&&draft.length<=80)
     draft=draft.replace(/。(?=\s*[\p{Script=Han}])/gu,'，')

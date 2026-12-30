@@ -78,7 +78,7 @@ test('明确 @别人、停聊、私聊或未知片段时，本地跳过插话判
 test('明确问其他群友时不插话',()=>{
   for(const k of Object.keys(cases))assert.equal(scene('star',k,{other:true}).kind,'静默')
 })
-test('问到初华时只接一句，普通朋友和彼此愿意打趣的熟人语气不同',()=>{
+test('问到云雀时只接一句，普通朋友和彼此愿意打趣的熟人语气不同',()=>{
   assert.equal(scene('star','rua').reply,'你可以呀，小点声')
   assert.match(scene('guest','rua').reply,/刘海/)
   assert.equal(scene('star','rua',{other:true}).reply,'')

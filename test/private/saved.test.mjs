@@ -8,7 +8,7 @@ test('原有绘制表情保留，23 张原图都能用名字和编号点到，�
   assert.equal(savedIds.length,23)
   for(const id of savedIds){
     for(const label of [id.slice(2)+'号',savedTitle(id)]){
-      const order='初华，发张'+label+'的表情包'
+      const order='云雀，发张'+label+'的表情包'
       assert.equal(deliveryMode(order,{stickers:true}).kind,'sticker',order)
       assert.equal(deliveryMode(order,{stickers:false}).kind,'text')
       assert.equal(selectSticker(order),id)
@@ -29,17 +29,17 @@ test('原有绘制表情保留，23 张原图都能用名字和编号点到，�
 })
 test('整句匹配，普通人和熟人分开，不从引用、路径、真心求助或别人对话里认领表情',()=>{
   const old={regular:true,familiar:true}
-  assert.equal(savedPick('初华，给你比心'),'qq17')
-  assert.equal(savedPick('初华，给你比心',old),'qq16')
-  assert.equal(savedPick('初华，我可以陪你输呀（坏笑',old),'qq08')
-  assert.equal(savedPick('初华，我可以陪你输呀（坏笑'),null)
+  assert.equal(savedPick('云雀，给你比心'),'qq17')
+  assert.equal(savedPick('云雀，给你比心',old),'qq16')
+  assert.equal(savedPick('云雀，我可以陪你输呀（坏笑',old),'qq08')
+  assert.equal(savedPick('云雀，我可以陪你输呀（坏笑'),null)
   assert.equal(savedPick('又被我反杀了，宣布宿敌吧',old),'qq23')
   assert.equal(savedPick('又被我反杀了，宣布宿敌吧',{familiar:true}),null)
-  assert.equal(savedPick('初华，群主限定摸摸',old),'qq03')
-  assert.equal(savedPick('初华，摸摸头',old),'qq22')
-  assert.equal(savedPick('初华，你是不是吃醋了',{...old,banter:false}),null)
-  for(const line of ['别发表情包','和我结婚吧','你看你骚的','来张01.png','这是你发张01号表情包的例子','初华，别发张23号表情包',
-    '不要发08号表情包','他说发张抱枕后偷笑的表情包','初华，我受伤了，来斗图吧','初华，来张../01.gif表情包','@阿青 摸摸','看我说“你又输了”']){
+  assert.equal(savedPick('云雀，群主限定摸摸',old),'qq03')
+  assert.equal(savedPick('云雀，摸摸头',old),'qq22')
+  assert.equal(savedPick('云雀，你是不是吃醋了',{...old,banter:false}),null)
+  for(const line of ['别发表情包','和我结婚吧','你看你骚的','来张01.png','这是你发张01号表情包的例子','云雀，别发张23号表情包',
+    '不要发08号表情包','他说发张抱枕后偷笑的表情包','云雀，我受伤了，来斗图吧','云雀，来张../01.gif表情包','@阿青 摸摸','看我说“你又输了”']){
     assert.equal(savedOrder(line),null,line)
     assert.equal(savedPick(line,old),null,line)
   }

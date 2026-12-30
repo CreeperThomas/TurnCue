@@ -18,7 +18,7 @@ import {groupPause} from '../shadow/preview.mjs'
 import {promptAttack} from '../shadow/prompt-guard.mjs'
 import {needsCare} from '../shadow/line-gate.mjs'
 import {groupBoundary} from '../shadow/group-boundary.mjs'
-import {compose,groupApology} from '../shadow/chuhua.mjs'
+import {compose,groupApology} from '../shadow/compose.mjs'
 import {dailyModel,groupWriter} from '../core/models.mjs'
 import {firstTextAttempt,handoff,solTakeover} from '../spend/failover.mjs'
 import {isBudgetFailure} from '../spend/gateway.mjs'
@@ -44,7 +44,7 @@ export function trialOptions(input){
   return {confirmed,cloud,policy,publish,...flags}
 }
 
-export const arrivalLine='大家好呀，我是初华～（探头'
+export const arrivalLine='大家好呀，我是云雀～（探头'
 const idle={decision:'idle',reason:'等下一条消息',draft:''}
 function sensitive(text){
   const line=text.normalize('NFKC').replace(/\s/gu,'')
@@ -54,7 +54,7 @@ function sensitive(text){
 const restrict=/^\/memory\s+(?:stop|off|forget|pause|unlink|unshare|clear|remove|group\s+off|banter\s+off)(?:\s|$)/u
 // Withdrawals also work without an @. Resuming requires a real mention.
 const leavesTrial=text=>typeof text==='string'&&
-  /^(?:小?初[华華][,、:!。?~\s]*)?(?:请|麻烦)?(?:帮我|让我|给我)?退出试聊[!。~?\s]*$/u.test(text.normalize('NFKC').replace(/\s/gu,''))
+  /^(?:小?[云雲]雀[,、:!。?~\s]*)?(?:请|麻烦)?(?:帮我|让我|给我)?退出试聊[!。~?\s]*$/u.test(text.normalize('NFKC').replace(/\s/gu,''))
 export function withdrawal(text,at){
   if(typeof text!=='string'||text.length>180)return false
   const control=groupMemoryControl(text.trim(),at)
@@ -65,7 +65,7 @@ export function withdrawal(text,at){
 function controlLine(text){
   const normalized=text.normalize('NFKC').trim()
   if(/\/groups?/i.test(normalized.replace(/\s/gu,'')))return null
-  const bare=normalized.replace(/^(?:小?初华|初華)[,、:!。?~\s]*/u,'')
+  const bare=normalized.replace(/^(?:小?云雀|雲雀)[,、:!。?~\s]*/u,'')
   if(/^\/(?:memory|shadow)(?:\s|$)/i.test(bare))
     return bare.replace(/^\/(memory|shadow)/i,s=>s.toLowerCase()).replace(/\s+/gu,' ')
   if(/\/(?:memory|shadow)/i.test(normalized.replace(/\s/gu,'')))return null
@@ -288,9 +288,9 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
   function interruptDeferred(who,attachment=false){
     // A switch of addressee cancels that speaker's own questions. For
     // bystanders retain only explicit calls, never guesses about the floor.
-    // deferredSafe already excluded third-person reports about 初华.
+    // deferredSafe already excluded third-person reports about 云雀.
     if(deferred.length)deferred=who?deferred.filter(([turn,source])=>
-      turn.who===who?attachment:(turn.at||source.reply||/初[华華]/u.test(turn.text))):[]
+      turn.who===who?attachment:(turn.at||source.reply||/[云雲]雀/u.test(turn.text))):[]
   }
   function clear(reason,who,ms,handoff=false,keepPictures=false){
     if(!keepPictures)gallery.forget(who)
@@ -329,7 +329,7 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
     // An unrelated complaint can end a speculative join, but must not
     // silence a named participant or turn a stranger's quote into a grant.
     const directed=view.at||chat.addressed(view,source.reply)||
-      (source.reply?manual?.owns(source.reply,received):/^小?初[华華]/u.test(text))
+      (source.reply?manual?.owns(source.reply,received):/^小?[云雲]雀/u.test(text))
     // An @ can narrow contact immediately. Otherwise match the in-flight
     // receipt, or verify an older reference locally before applying the stop.
     const stop={who,actor:source.actor,received,signal,reply:source.reply}
@@ -521,8 +521,8 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
         if(text.startsWith('/')&&!at)return skip()
         if(text!=='/memory resume'&&!admission.allowed(source.actor))return skip()
         if(at&&!source.reply&&!source.late&&text==='试聊说明')
-          local=permitPictures()?'我是初华，群里的 AI～ 选中的文字和上下文交给 Packy 处理。点名、艾特或回复我让我看图时，最多三张图和图中可见的隐私也会交给视觉服务。发「退出试聊」可以退出并清除本群个人记忆':
-            '我是初华，群里的 AI～ 我会在本机判断要不要接话，选中的文字和相关上下文交给 Packy 处理。长期记忆默认关闭，单独发「退出试聊」可以退出并清除本群个人记忆'
+          local=permitPictures()?'我是云雀，群里的 AI～ 选中的文字和上下文交给 Packy 处理。点名、艾特或回复我让我看图时，最多三张图和图中可见的隐私也会交给视觉服务。发「退出试聊」可以退出并清除本群个人记忆':
+            '我是云雀，群里的 AI～ 我会在本机判断要不要接话，选中的文字和相关上下文交给 Packy 处理。长期记忆默认关闭，单独发「退出试聊」可以退出并清除本群个人记忆'
       }
       if(!local&&/同意试聊|退出试聊|试聊说明/u.test(text.replace(/\s/gu,'')))return skip()
       if(/^\/memory\s+(?:link|share|group|erase-all|drop)\b/u.test(text))return
@@ -588,7 +588,7 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
       return
     }
     if(source.reply&&!known&&!verifiedQuote){
-      clear(verifyQuote?'还没确认引用来自本群的初华':'引用没有指向本轮的初华',who,ms,false,!!verifyQuote&&!source.media)
+      clear(verifyQuote?'还没确认引用来自本群的云雀':'引用没有指向本轮的云雀',who,ms,false,!!verifyQuote&&!source.media)
       if(!source.late&&!committed&&(at||text.trim()||source.media))checkQuote(view,source,received)
       return
     }
@@ -596,7 +596,7 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
     let visual=source.media,unrelatedPicture=false
     if(visual?.enhanced&&!permitPictures())return clear('看图授权已关闭',who,ms)
     if(visual&&!narrowing&&(!visual.enhanced&&!at&&!source.reply||text.startsWith('/')||declineMedia(text))){
-      clear('只看明确发给初华的单条媒体',who,ms);return
+      clear('只看明确发给云雀的单条媒体',who,ms);return
     }
     if(permitPictures()&&!local&&!source.unavailable&&!narrowing&&!text.startsWith('/')&&
        source.stamp!==undefined&&(!visual||visual.enhanced)){
@@ -744,7 +744,7 @@ export function createTrial({options,bot,group,members,gateway,allowGroupSol=fal
       if(batch?.reading){
         await batch.reading
         if(!valid()||!batch.summary)return
-        history=[{who:'初华',self:true,text:batch.summary,ms:batch.started},turn]
+        history=[{who:'云雀',self:true,text:batch.summary,ms:batch.started},turn]
       }else if(batch){
         analysis=Promise.withResolvers()
         batch.reading=analysis.promise

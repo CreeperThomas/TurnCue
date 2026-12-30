@@ -64,7 +64,7 @@ export function openFriends({bot,admin,options,signal,gateway,images,pictures,on
       return '不能更改这个账号的聊天权限'
     save.run(scope,key(target),Number(action==='friend-add'))
     sweep()
-    return action==='friend-add'?'已单独允许，仍须是初华的 QQ 好友':'已停用这位好友的私聊'
+    return action==='friend-add'?'已单独允许，仍须是云雀的 QQ 好友':'已停用这位好友的私聊'
   }
   async function start(room){
     const {id,life}=room

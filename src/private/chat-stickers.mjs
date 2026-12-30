@@ -18,7 +18,7 @@ const shortLines={
   qq16:'那我偷偷回你一个～',qq17:'这朵给你呀',qq18:'来，给我挪个位置',
   qq19:'这边这边～',qq20:'给我的？',qq21:'……一点点而已',qq22:'嗯，再摸两下嘛'
 }
-const greeting=/^(?:(?:你好|嗨|哈喽|在吗|晚上好|早上好|早安|下午好)[呀啊嘛]?[~,!。?]*)?(?:(?:小?初[华華](?:酱|同学)?|小宝贝?|宝贝|宝宝|宝|小可爱)[呀啊嘛]?[~,!。?]*)?/u
+const greeting=/^(?:(?:你好|嗨|哈喽|在吗|晚上好|早上好|早安|下午好)[呀啊嘛]?[~,!。?]*)?(?:(?:小?[云雲]雀(?:酱|同学)?|小宝贝?|宝贝|宝宝|宝|小可爱)[呀啊嘛]?[~,!。?]*)?/u
 const count=/(?:俩|仨|[几两二三四五六七八九十2-9][个张只幅款枚]|一?[组套些波]|一?点)/u
 // Parse the entire invitation. A mention of a sticker in an unrelated
 // sentence, a quotation, or an instruction to send it elsewhere is not one.

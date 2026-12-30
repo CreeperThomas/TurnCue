@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
 function fixture(t){
-  const home=mkdtempSync(join(tmpdir(),'chuhua-studio-'))
+  const home=mkdtempSync(join(tmpdir(),'sample-studio-'))
   t.after(()=>rmSync(home,{recursive:true,force:true}))
   return {home,start(){
     const child=spawn(process.execPath,['workshop.mjs','--stdio','--saved'],{env:{HOME:home}})
@@ -50,7 +50,7 @@ test('工作室管道仅传操作、虚构角色和结果，本地档案可重�
   assert.deepEqual(info.profile.interests,['drawing'])
   assert.equal((await send('revoke')).profile.memory,false)
   await ui.end()
-  const db=readFileSync(join(f.home,'Library','Application Support','PolyphonyExampleStudio','rehearsal.sqlite'))
+  const db=readFileSync(join(f.home,'Library','Application Support','TurnCueExampleStudio','rehearsal.sqlite'))
   assert.doesNotMatch(db.toString(),/聊天原文|我喜欢画画/)
 })
 

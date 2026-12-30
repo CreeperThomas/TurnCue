@@ -13,7 +13,7 @@ test('公开词条只含简短释义和用法，可按精确词名识别，不�
     assert.ok(entry.meaning.length>5&&entry.meaning.length<=50)
     assert.ok(entry.usage.length>5&&entry.usage.length<=50)
     assert.equal(safeTerm(term),true)
-    assert.deepEqual(detectTerms('初华，'+term+' 是什么梗？'),[term],term)
+    assert.deepEqual(detectTerms('云雀，'+term+' 是什么梗？'),[term],term)
     assert.deepEqual(detectTerms('这是'+term+'的梗吗'),[term],term)
   }
   for(const s of [null,[],{},'小明','全员凶手','陪你输',' 电子榨菜','__proto__','constructor']){
@@ -41,8 +41,8 @@ test('常用词只在明确的梗语境下触发',()=>{
 })
 
 test('未知词须是完整问句里的短词，仅作为待审候选',()=>{
-  for(const s of ['奶糖蹦床 是什么梗','初华，奶糖蹦床这个梗','这是奶糖蹦床的梗吗？','奶糖蹦床出自哪里呀',
-    '谁知道奶糖蹦床是什么梗','请问奶糖蹦床这个梗怎么来的？','小初华，奶糖蹦床是什么梗啊～']){
+  for(const s of ['奶糖蹦床 是什么梗','云雀，奶糖蹦床这个梗','这是奶糖蹦床的梗吗？','奶糖蹦床出自哪里呀',
+    '谁知道奶糖蹦床是什么梗','请问奶糖蹦床这个梗怎么来的？','小云雀，奶糖蹦床是什么梗啊～']){
     assert.deepEqual(detectTerms(s),['奶糖蹦床'],s)
   }
   for(const term of ['奶糖蹦床','蒸汽鸽子','云朵烤箱']){
@@ -85,7 +85,7 @@ test('候选格式不接收短姓名、昵称、句子、敏感记录和链接',
 
 test('只有公开平台指向的完整问题才标明来源，普通问题仍可本地识别',()=>{
   for(const text of ['B站上的奶糖蹦床是什么梗','网上的奶糖蹦床是什么梗','弹幕里的奶糖蹦床是什么梗',
-    '请问，B站上的奶糖蹦床是什么梗呀','初华，Ｂ站里的奶糖蹦床出自哪里？','这是B站上的奶糖蹦床的梗吗','评论区的奶糖蹦床这个梗怎么来的']){
+    '请问，B站上的奶糖蹦床是什么梗呀','云雀，Ｂ站里的奶糖蹦床出自哪里？','这是B站上的奶糖蹦床的梗吗','评论区的奶糖蹦床这个梗怎么来的']){
     assert.equal(publicQuestion(text),'奶糖蹦床',text)
     assert.deepEqual(detectTerms(text),['奶糖蹦床'],text)
   }

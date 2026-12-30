@@ -9,7 +9,7 @@ import { openLineHistory } from '../../src/memory/line-history.mjs'
 const key = 'element-001', now = 1_700_000_000_000
 const week = 7 * 86400_000, hold = 120_000
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'chuhua-lines-'))
+  const dir = mkdtempSync(join(tmpdir(), 'sample-lines-'))
   const path = join(dir, 'lines.sqlite')
   const connections = []
   t.after(() => {

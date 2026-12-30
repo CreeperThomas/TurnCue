@@ -72,7 +72,7 @@ test('合并窗口内撤回或停聊不会调用模型，也不发送',async t=>
 test('私聊增至 260，按最终 UTF-8 字节舍弃最早整行，最后问题和角色对齐',async()=>{
   let body
   const rows=Array.from({length:30},(_,i)=>({text:'真的很喜欢'.repeat(50)+i,self:i%2===0,ms:i*51000}))
-  const status={introduced:true,memory:true,family:'chuhua-v1',memories:['共同经历：推理游戏'] }
+  const status={introduced:true,memory:true,family:'sample-v1',memories:['共同经历：推理游戏'] }
   const result=await draftFor(rows,status,async req=>{body=req.body;return answer('谜'.repeat(260))},new AbortController().signal,{bound:true})
   assert.equal(result.draft?.length,260)
   const {lines,context}=JSON.parse(body.input)
@@ -84,7 +84,7 @@ test('私聊增至 260，按最终 UTF-8 字节舍弃最早整行，最后问题
   assert.equal((await draftFor(rows,status,async()=>answer('谜'.repeat(261)),new AbortController().signal,{bound:true})).decision,'skip')
 })
 test('明确留下的边界优先于喊累时的家庭玩笑',async()=>{
-  const status={introduced:true,memory:true,family:'chuhua-v1',memories:['对方不喜欢被调侃']}
+  const status={introduced:true,memory:true,family:'sample-v1',memories:['对方不喜欢被调侃']}
   let body
   await draftFor([{text:'我累了',self:false,ms:1}],status,async req=>{
     body=req.body

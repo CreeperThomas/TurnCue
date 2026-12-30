@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {roundDelay,lightReply,faceText,relatesToPending} from '../../src/core/rounds.mjs'
 
 test('完整提问尽早开始，短句和明确半句话分别等补充',()=>{
-  for(const text of ['你选哪个？','明天有空吗','为什么','帮我想个标题','初华，晚安啦','你觉得哪个颜色好'])assert.equal(roundDelay(text),400,text)
+  for(const text of ['你选哪个？','明天有空吗','为什么','帮我想个标题','云雀，晚安啦','你觉得哪个颜色好'])assert.equal(roundDelay(text),400,text)
   assert.equal(roundDelay('蓝色的'),1200)
   for(const text of ['等下，我还没说完','因为…','但是，'])assert.equal(roundDelay(text),3200)
 })
@@ -15,7 +15,7 @@ test('两问独立，改口替换，指代不明时把上下句一起交给模�
   assert.equal(relatesToPending('蓝还是红','你会选哪个？'),true)
 })
 test('轻回应只处理完整招呼、道别和已知表情，避开复读和正事',()=>{
-  for(const text of ['在吗','初华，晚安啦','算啦，不聊吃的了。晚安～','谢谢','拜拜','😂','👍','早上好']){
+  for(const text of ['在吗','云雀，晚安啦','算啦，不聊吃的了。晚安～','谢谢','拜拜','😂','👍','早上好']){
     const first=lightReply(text)
     assert.ok(first,text)
     assert.notEqual(lightReply(text,first),first)

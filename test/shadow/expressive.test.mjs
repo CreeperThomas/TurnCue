@@ -46,9 +46,9 @@ test('引用、数值、动词与普通括号不消耗语气次数',()=>{
 test('熟人主动对戏才给出句中动作提示，不把引用、日常追问或退意当邀请',()=>{
   const line='（抬眼望着你）我不知道呀，你再提示一下嘛'
   const stage={addressed:true}
-  assert.equal(pick('初华，来对戏呀（探头看你）你在这儿等谁呢？',stage),'scene')
+  assert.equal(pick('云雀，来对戏呀（探头看你）你在这儿等谁呢？',stage),'scene')
   assert.equal(pick(line,stage),'scene')
-  assert.equal(pick('初华，咱俩来对戏，你先来',stage),'scene')
+  assert.equal(pick('云雀，咱俩来对戏，你先来',stage),'scene')
   for(const options of [{addressed:false},{familiar:false},{quiet:true},{rest:2},{visual:true}])
     assert.notEqual(pick(line,{...stage,...options}),'scene')
   for(const text of ['我不知道呀','（扭头）','他说你陪我演一段','「'+line+'」怎么翻译','别陪我演了','你陪我演一段，算了不演了','我不想接戏（抬眼望着你）','我想看你们俩对戏'])

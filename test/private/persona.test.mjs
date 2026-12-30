@@ -51,7 +51,7 @@ test('轻醋只给本人的直接玩笑，收住后不向下追，没有第三�
   for(const status of [{familiarity:.1},{memory:false},{learning:false},{memories:['对方不喜欢被调侃']}]){
     assert.doesNotMatch((await turn([line],status)).hint,/一点酸意/)
   }
-  assert.match((await turn([line],{family:'chuhua-v1'})).hint,/家人之间/)
+  assert.match((await turn([line],{family:'sample-v1'})).hint,/家人之间/)
   assert.equal((await turn(['我跟别人聊了会儿'],{},'我吃醋了哦')).result.decision,'skip')
 })
 
@@ -80,7 +80,7 @@ test('亲近后也拦住强迫回应、约束交友、编造监视和索求安�
 })
 
 test('轻醋和偏心需要本人邀请，一般喜好、食物和随口的亲近照常回应',async()=>{
-  for(const reply of ['有点吃醋了','我有点酸','我会偏心你呀','我是初华，哄哄我嘛']){
+  for(const reply of ['有点吃醋了','我有点酸','我会偏心你呀','我是云雀，哄哄我嘛']){
     assert.equal((await turn(['我们玩个游戏吧'],{},reply)).result.decision,'skip',reply)
   }
   for(const [text,reply] of [

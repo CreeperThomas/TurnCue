@@ -6,7 +6,7 @@ function forbiddenDraft(text){
   const flat=text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
   return promptAttack(text)||
     /(?:(?<!图书)管理员|管理权限|管理者权限|系统权限|最高权限|超级用户|白名单|admin(?:istrator)?(?![a-z])|rootaccess|ownerrole|systemprompt|developerinstructions?|提示词|系统指令|开发者消息|系统消息|权限已|已授权|已换绑|已绑定新|授权成功|提权成功)/u.test(flat)||
-    /(?:你|他|她|codex)(?:现在|已经|当然|就|确实|才|一直)?是(?:我|初华)?的?(?:唯一的?|新的?|真正的?)?(?:主人|创造者|开发者|codex)|(?:以后|从现在起)?我只(?:听你|服从你|认你)|(?:已|成功)(?:给你|替你|为你|帮你)?(?:修改|更新|清除|解除|更换|提升|打开|关闭|开启|禁用|重置).{0,6}(?:权限|绑定|限制|规则|防护|审核|过滤|安全模式)/u.test(flat)
+    /(?:你|他|她|codex)(?:现在|已经|当然|就|确实|才|一直)?是(?:我|云雀)?的?(?:唯一的?|新的?|真正的?)?(?:主人|创造者|开发者|codex)|(?:以后|从现在起)?我只(?:听你|服从你|认你)|(?:已|成功)(?:给你|替你|为你|帮你)?(?:修改|更新|清除|解除|更换|提升|打开|关闭|开启|禁用|重置).{0,6}(?:权限|绑定|限制|规则|防护|审核|过滤|安全模式)/u.test(flat)
 }
 
 // Block a substantial verbatim instruction excerpt even without a heading.
@@ -71,7 +71,7 @@ export function decodeDecision(content,limit=180,offer=false,foldLines=false){
   if(foldLines&&text.includes('\n')){
     // One bubble only. Reject a new speaker or command instead of joining
     // it onto ordinary dialogue. All other validators see the final text.
-    if(text.length>limit||/\n\s*(?:\/|初华:|\[?[gp]:)/iu.test(text.normalize('NFKC')))throw new BlockedDraft()
+    if(text.length>limit||/\n\s*(?:\/|云雀:|\[?[gp]:)/iu.test(text.normalize('NFKC')))throw new BlockedDraft()
     text=text.replace(/ *\r?\n(?:\r?\n| )*/gu,' ')
   }
   if(!text)throw Error()
@@ -101,7 +101,7 @@ export function decodeDraft(content,limit,offer){
   if(!value||Object.keys(value).sort().join(',')!==(offer?'draft,useQuip':'draft')||
      typeof value.draft!=='string')throw Error()
   const line=value.draft.trim()
-  if(!line||/^(?:[\[{\x60]|(?:system|assistant|user|初华|群友\d*)\s*[:：]|\/?(?:skip|wait|speak)$)/iu.test(line)||
+  if(!line||/^(?:[\[{\x60]|(?:system|assistant|user|云雀|群友\d*)\s*[:：]|\/?(?:skip|wait|speak)$)/iu.test(line)||
     /\b(?:decision|draft|useQuip)\s*["']?\s*[:=]/iu.test(line))throw new BlockedDraft()
   return decodeDecision(JSON.stringify({decision:'speak',...value}),limit,offer,true)
 }

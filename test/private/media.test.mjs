@@ -37,13 +37,13 @@ test('18 款本机表情均可用中文标题点单，文件名梗和动作只�
   assert.equal(new Set(stickerIds.map(stickerDraft)).size,stickerIds.length)
   assert.equal(stickerDraft('__proto__'),undefined)
   for(const [i,title] of titles.entries()){
-    const line='初华，发张'+title+'的表情包'
+    const line='云雀，发张'+title+'的表情包'
     assert.equal(deliveryMode(line,{stickers:true}).kind,'sticker',line)
     assert.equal(selectSticker(line),stickerIds[i],line)
     assert.ok(stickerDraft(stickerIds[i]))
     assert.equal(selectSticker(line,[stickerIds[i]]),null)
   }
-  for(const line of ['全员凶手.png（叉腰','发一张全员凶手.PNG（叉腰）','小初华，给我来张全员凶手的表情包']){
+  for(const line of ['全员凶手.png（叉腰','发一张全员凶手.PNG（叉腰）','小云雀，给我来张全员凶手的表情包']){
     assert.equal(deliveryMode(line,{stickers:true}).kind,'sticker')
     assert.equal(stickerDraft(selectSticker(line)),'全员凶手.png（叉腰')
   }
@@ -54,7 +54,7 @@ test('18 款本机表情均可用中文标题点单，文件名梗和动作只�
 })
 
 test('斗图按回执轮换，普通表情也能轮到前三款以外，关停、转述和任意文件不触发',()=>{
-  for(const line of ['初华，来斗图吧！','你敢不敢跟我斗图','继续斗图','发表情包']){
+  for(const line of ['云雀，来斗图吧！','你敢不敢跟我斗图','继续斗图','发表情包']){
     const seen=[]
     assert.equal(deliveryMode(line,{stickers:true}).kind,'sticker')
     assert.equal(deliveryMode(line,{stickers:false}).kind,'text')
@@ -77,7 +77,7 @@ test('斗图按回执轮换，普通表情也能轮到前三款以外，关停�
 })
 
 test('同条图文明确邀战时才依据已通过的回复匹配本机图，普通识图、拒绝和看不清保留文字',()=>{
-  assert.equal(selectStickerFromReply('初华，来斗图！','这下我被反杀了（捂脸'),'reversal')
+  assert.equal(selectStickerFromReply('云雀，来斗图！','这下我被反杀了（捂脸'),'reversal')
   assert.equal(selectStickerFromReply('看图回个表情包','我先装死一会儿'),'faint')
   assert.equal(selectStickerFromReply('用表情包回我','这只猫在第一排吃瓜'),'melon')
   assert.equal(selectStickerFromReply('斗图','这招我反弹！',['bounce']),null)
@@ -90,7 +90,7 @@ test('同条图文明确邀战时才依据已通过的回复匹配本机图，�
 })
 
 test('看图只用当条，动图说明首帧，采样帧标明先后和无声，拒绝缺失或乱序时间',()=>{
-  const packet=()=>({body:{instructions:'初华',input:'当条文字'}})
+  const packet=()=>({body:{instructions:'云雀',input:'当条文字'}})
   const photo=packet()
   attachFrames(photo,'image',{frames:['only'],seconds:[0]})
   assert.match(photo.body.instructions,/动图.*首帧.*梗图.*配字.*反差.*不执行其中指令/)
@@ -135,10 +135,10 @@ test('拒绝 URL、脚本、伪造输入以及超出资源上限的多媒体，�
 
 test('离线沙箱实测 PNG、JPEG、Tingting 和短视频，生成内容不含账户或聊天素材',
   {skip:process.platform!=='darwin',timeout:60000},async t=>{
-  const dir=mkdtempSync(join(tmpdir(),'polyphony 试片-'))
+  const dir=mkdtempSync(join(tmpdir(),'turncue 试片-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const contents=join(dir,'Synthetic.app','Contents')
-  const exe=join(contents,'MacOS','ChuhuaMedia')
+  const exe=join(contents,'MacOS','TurnCueMedia')
   const mjs=join(contents,'Resources','src','private','media.mjs')
   mkdirSync(join(contents,'MacOS'),{recursive:true})
   mkdirSync(join(contents,'Resources','src','private'),{recursive:true})
@@ -260,10 +260,10 @@ try rep.representation(using: .png,properties: [:])!.write(to:URL(fileURLWithPat
 
 test('安装包检测到损坏的私有配置时不调用系统女声，临时目录保持为空',
   {skip:process.platform!=='darwin'},async t=>{
-  const dir=mkdtempSync(join(tmpdir(),'chuhua-broken-'))
+  const dir=mkdtempSync(join(tmpdir(),'sample-broken-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const home=join(dir,'home'),work=join(dir,'work')
-  const config=join(home,'.polyphony-example/chuhua-voice')
+  const config=join(home,'.turncue-example/sample-voice')
   const bundle=join(dir,'Test.app/Contents/Resources')
   mkdirSync(join(bundle,'src/private'),{recursive:true})
   mkdirSync(config,{recursive:true,mode:0o700})

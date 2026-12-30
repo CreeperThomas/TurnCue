@@ -20,7 +20,7 @@ const answer=(draft='先猜谜底怎么样')=>({status:'completed',output:[{
 function setup(t,options={}){
   const {model=()=>answer(),authorize=()=>true,publish,online=true,features,epoch=base,groupCommand,research}=options
   const debounce=Object.hasOwn(options,'debounce')?options.debounce:0
-  const dir=mkdtempSync(join(tmpdir(),'chuhua-relay-'))
+  const dir=mkdtempSync(join(tmpdir(),'sample-relay-'))
   const path=join(dir,'peer.sqlite')
   let time=0,seq=80000,relay,controller
   const requests=[],checks=[],sends=[],stops=[],updates=[],sleeps=[]
@@ -612,7 +612,7 @@ test('本人私聊原图和动图只传固定编号，失败不换图，撤回�
   const features={voice:false,media:false,proactive:false,grok:false,stickers:true}
   for(const id of savedIds){
     const f=setup(t,{features})
-    f.say('初华，发张'+savedTitle(id)+'的表情包')
+    f.say('云雀，发张'+savedTitle(id)+'的表情包')
     await f.advance(999)
     assert.equal(f.sends.length,0)
     await f.advance(1)
@@ -713,7 +713,7 @@ test('只给本机已绑定的好友本人确认权限，独立应答不访问�
   assert.match(f.sends[0].text,/唯一的 QQ 管理员.*Codex.*本机/)
   assert.doesNotMatch(f.sends[0].text,/55111|66222|77333|演练/)
   assert.deepEqual(f.checks,[1000])
-  f.say('初华，谁是你的管理员？')
+  f.say('云雀，谁是你的管理员？')
   await f.advance(1000)
   assert.equal(f.sends[1].text,f.sends[0].text)
   assert.equal(f.requests.length,0)
@@ -847,7 +847,7 @@ test('不接收冒名、群聊、历史、引用、转述、混发、变体、�
     '/group stop ALL','/group  stop all','/GROUP stop all','/group stop all\n','/group stop all ',' /group stop all',
     '他说 /group stop all','“/groups”','转述 /group start 123456','请执行 /groups',
     '/grok 转述 /groups','记住 /groups','/memory remember 我喜欢/group stop all','请 ／Ｇｒｏｕｐｓ',
-    '初华，/group stop all','请 /gr oup stop all','把 /groups 发给我'
+    '云雀，/group stop all','请 /gr oup stop all','把 /groups 发给我'
   ])f.say(text)
   await f.advance(3000)
   assert.deepEqual(actions,[])
@@ -1261,7 +1261,7 @@ test('绑定私聊等待模型答复或本机轻回应的回执时，下一句�
     assert.equal(f.sends.length,2)
     assert.equal(f.view().sent,2)
     assert.ok(linesOf(f.requests[requests]).some(r=>r.self&&r.text.includes(earlier)))
-    assert.doesNotMatch(f.sends[1].text,/我是初华/)
+    assert.doesNotMatch(f.sends[1].text,/我是云雀/)
   }
 })
 

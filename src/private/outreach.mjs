@@ -73,7 +73,7 @@ export function outreachSeed(texts,at){
   for(const text of texts){
     const line=text.normalize('NFKC').replace(/\s/gu,'')
     if(busy.test(line)||decline.test(line)||fiction.test(line))return
-    const match=/^(?:小?初华[,!]?)?(?:咱们|我们|我)?(?:想|喜欢|继续|一起|再|来|说说|聊|玩|看|听|讲|吃|点){0,6}(.{1,6}?)(?:吧|吗|呀|啊)?(?:[,!?。~]|$)/u.exec(line)
+    const match=/^(?:小?云雀[,!]?)?(?:咱们|我们|我)?(?:想|喜欢|继续|一起|再|来|说说|聊|玩|看|听|讲|吃|点){0,6}(.{1,6}?)(?:吧|吗|呀|啊)?(?:[,!?。~]|$)/u.exec(line)
     if(match&&topic(match[1]))recent=topic(match[1])
   }
   return {at,recent}

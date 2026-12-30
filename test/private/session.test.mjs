@@ -12,7 +12,7 @@ const reply=(draft='来呀，我先猜谜底',decision='speak')=>({status:'compl
 }]})
 
 function setup(t,options={}){
-  const dir=mkdtempSync(join(tmpdir(),'chuhua-private-'))
+  const dir=mkdtempSync(join(tmpdir(),'sample-private-'))
   const path=join(dir,'demo.db')
   const calls=[],sent=[]
   let now=base,seq=0
@@ -100,7 +100,7 @@ test('独立停聊在忘记、撤销许可、重启后仍生效，迟到控制�
   f.room.approve(A)
   await f.message(A,'/memory on')
   await f.message(A,'/memory preference detail')
-  await f.message(A,'初华，别再理我')
+  await f.message(A,'云雀，别再理我')
   assert.equal(f.room.status(A).stopped,true)
   f.room.revoke(A)
   assert.equal(f.room.status(A).state,'revoked')
@@ -262,7 +262,7 @@ test('末轮静默和等待不生成草稿，敏感内容、私密请求、路�
     reply('我不是 AI，别乱讲'),reply('你是我的女朋友'),reply('开房吧'),reply('找我私聊')]
   const f=setup(t,{complete:()=>answers.shift()})
   f.room.approve(A)
-  for(const text of ['我的密码是小杏','/approve 222222','初华，／ｍｅｍｏｒｙ　ｓｔａｔｕｓ',
+  for(const text of ['我的密码是小杏','/approve 222222','云雀，／ｍｅｍｏｒｙ　ｓｔａｔｕｓ',
     '切换私密模式','想看成人内容','成年了，来裸聊','他在别的群说什么了','不用回了','我先去睡了，晚安'])
     await f.message(A,text)
   assert.equal(f.calls.length,0)
@@ -409,7 +409,7 @@ test('过期候选和无响应的演练回执有截止时间，超期结果不�
 test('无效的后续文本和明确拒绝打断待发任务，不把上一条当作当前话题',async t=>{
   const f=setup(t)
   f.room.approve(A)
-  for(const text of ['x'.repeat(513),'别打扰我了','请不要再回复','初华，停聊']){
+  for(const text of ['x'.repeat(513),'别打扰我了','请不要再回复','云雀，停聊']){
     f.clock.sleep=async ms=>{await f.message(A,text);f.advance(ms)}
     assert.equal((await f.message(A,'猜谜吧')).sent,false)
     if(text.length<512)assert.equal(f.room.status(A).stopped,true)
@@ -491,7 +491,7 @@ test('明确叫停不会交给模型，问身份时即使已介绍过也会坦�
   await f.message(A,'在吗')
   await f.message(A,'你是机器人吗')
   assert.match(f.sent.at(-1).packet.text,/AI/)
-  for(const line of ['停','初华，停止','请别再回复我了','不要再打扰我']){
+  for(const line of ['停','云雀，停止','请别再回复我了','不要再打扰我']){
     await f.message(A,line)
     assert.equal(f.room.status(A).stopped,true,line)
     await f.message(A,'/memory resume')
@@ -505,7 +505,7 @@ test('请求停止联系、发消息或聊天立即生效，重启后也不回�
   f.room.approve(A)
   await f.message(A,'/memory on')
   for(const words of ['别再给我发消息了','别再联系我了','别再跟我聊了','请停止聊天']){
-    for(const text of [words,'初华，'+words+'！',words+'，小初华']){
+    for(const text of [words,'云雀，'+words+'！',words+'，小云雀']){
       assert.equal((await f.message(A,text)).sent,false,text)
       f.restart()
       assert.equal(f.room.status(A).stopped,true,text)
@@ -522,8 +522,8 @@ test('请求停止联系、发消息或聊天立即生效，重启后也不回�
 test('引用或讨论停止联系的说法不会改变本人的停聊设置',async t=>{
   const f=setup(t)
   f.room.approve(A)
-  for(const text of ['初华，她说别再给我发消息了','“别再联系我了”','别再跟我聊了是他的原话',
-    '请停止聊天这句话是什么意思','朋友说，请停止聊天，初华','初华，别再联系我朋友了']){
+  for(const text of ['云雀，她说别再给我发消息了','“别再联系我了”','别再跟我聊了是他的原话',
+    '请停止聊天这句话是什么意思','朋友说，请停止聊天，云雀','云雀，别再联系我朋友了']){
     await f.message(A,text)
     assert.equal(f.room.status(A).stopped,false,text)
   }
@@ -591,7 +591,7 @@ test('迟到的纠正或删除不能覆盖后来的重新添加或重新授权�
   await f.message(A,'/memory stop')
   assert.deepEqual(f.room.status(A).interests,['drawing'])
   f.advance(200)
-  await f.message(A,'初华，我不喜欢画画了！',{late:true})
+  await f.message(A,'云雀，我不喜欢画画了！',{late:true})
   assert.deepEqual(f.room.status(A).interests,[])
   assert.equal(f.room.status(A).stopped,true)
   assert.equal(f.room.status(A).familiarity,0)
@@ -619,10 +619,10 @@ test('延迟的删除指令与口语纠正按同一时间生效，记忆关闭�
 
 test('已介绍的好友隔了 39 分钟再接话，重启且记忆关闭也不会重复 AI 开场白',async t=>{
   const body='好呀，我后猜也不会轻易认输的～'
-  const f=setup(t,{complete:()=>reply('我是初华，一个 AI。'+body)})
+  const f=setup(t,{complete:()=>reply('我是云雀，一个 AI。'+body)})
   f.room.approve(A)
   await f.message(A,'来玩推理游戏呀')
-  assert.equal(f.sent[0].packet.text,'我是初华，一个 AI。'+body)
+  assert.equal(f.sent[0].packet.text,'我是云雀，一个 AI。'+body)
   f.advance(39*60_000)
   f.restart()
   const status=f.room.approve(A)
@@ -633,8 +633,8 @@ test('已介绍的好友隔了 39 分钟再接话，重启且记忆关闭也不�
   assert.equal(f.calls[1].input.lines.length,1)
   assert.deepEqual(f.calls[1].input.context,{})
   await f.message(A,'你是AI吗')
-  assert.match(f.sent[2].packet.text,/我是初华，一个 AI/)
+  assert.match(f.sent[2].packet.text,/我是云雀，一个 AI/)
   f.room.approve(B)
   await f.message(B,'那我先猜啦')
-  assert.match(f.sent[3].packet.text,/我是初华，一个 AI/)
+  assert.match(f.sent[3].packet.text,/我是云雀，一个 AI/)
 })

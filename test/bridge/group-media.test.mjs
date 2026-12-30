@@ -173,7 +173,7 @@ test('同条三图、溢出分批、原群续聊及新群点名都受各自权�
   assert.deepEqual(tooMany.reads,[])
   assert.match(tooMany.sent[0]?.line,/分批|三张/)
   const room=fixture(t,extra)
-  room.say([text('初华，帮忙看看这张图'),image])
+  room.say([text('云雀，帮忙看看这张图'),image])
   await room.advance(4500)
   assert.equal(room.reads.length,1)
   room.say([image])
@@ -288,7 +288,7 @@ test('没有明确结构化指向、其他群或成员、匿名、迟到、指�
   const f=fixture(t)
   const same=[mention,image]
   for(const [parts,extra] of [
-    [[image]],[[video,text('初华看看这个')]],[[reply(9999),image]],[[reply(9999),mention,image]],
+    [[image]],[[video,text('云雀看看这个')]],[[reply(9999),image]],[[reply(9999),mention,image]],
     [[mention,{type:'at',data:{qq:other}},video]],[[{type:'at',data:{qq:'all'}},image]],
     [[mention,image,video]],[[mention,image,image]],[[mention,{type:'record'}]],[[mention,{type:'file'}]],
     [[mention,image,text('不要上传')]],[[mention,image,text('别看这张图')]],[[mention,video,text('/memory on')]],
@@ -383,7 +383,7 @@ test('表情包按本地目录渲染，一次只发一张，回执后去重，�
   assert.equal(f.sent.length,0)
   await f.advance(1)
   assert.deepEqual(f.sent[0].file,attachment)
-  f.say([text('初华发个表情包')]);await f.advance()
+  f.say([text('云雀发个表情包')]);await f.advance()
   assert.deepEqual(f.renders[1],['sticker','yay'])
   assert.ok(f.sent[1].ms-f.sent[0].ms>=1000)
   f.say([mention,text('发个害羞的表情包')]);await f.advance()
@@ -485,7 +485,7 @@ test('邀请斗图只认本条，识别后按草稿选图，普通图片仍回�
 })
 test('点名斗图后同人不带 @ 可以再要一张，不走模型',async t=>{
   const f=fixture(t)
-  f.say([text('初华来斗图')])
+  f.say([text('云雀来斗图')])
   await f.advance(5000)
   f.say([text('再来张表情包')])
   await f.advance(5000)
@@ -494,7 +494,7 @@ test('点名斗图后同人不带 @ 可以再要一张，不走模型',async t=>
   assert.notEqual(f.renders[0][1],f.renders[1][1])
   assert.equal(f.packets.length,0)
 })
-test('旁人明确转向他人时关闭默认接话，仍能主动重新点名初华',async t=>{
+test('旁人明确转向他人时关闭默认接话，仍能主动重新点名云雀',async t=>{
   for(const message of [[{type:'at',data:{qq:actor}},text('要一起吗')],[reply(777),text('你也来吗')]]){
     const f=fixture(t)
     f.say([mention])
@@ -526,7 +526,7 @@ test('拒绝互损后视觉也不回戏谑，个人设置不随视觉请求发�
 })
 test('群里按梗点全员凶手，单发一张本机 PNG，后续探案不需要额外点名',async t=>{
   const f=fixture(t)
-  f.say([text('初华，全员凶手.png （叉腰')])
+  f.say([text('云雀，全员凶手.png （叉腰')])
   await f.advance()
   assert.deepEqual(f.renders,[['sticker','suspects']])
   assert.equal(f.packets.length,0)
@@ -560,10 +560,10 @@ test('原图点单和熟人续聊都按固定编号，旁人不接，撤回取�
   assert.equal(wrong.sent.length,0)
   assert.equal(wrong.packets.length,0)
 })
-test('拒绝玩笑、冷却、认真在先、普通帮忙不打断，未指向初华的消息不自动发图',async t=>{
+test('拒绝玩笑、冷却、认真在先、普通帮忙不打断，未指向云雀的消息不自动发图',async t=>{
   const {renderReply}=await import('../../src/private/media.mjs')
   const f=fixture(t,{render:renderReply})
-  f.say([text('初华，送你一朵小花')]);await f.advance(4200)
+  f.say([text('云雀，送你一朵小花')]);await f.advance(4200)
   assert.equal(f.sent[0].file.id,'qq17')
   f.say([mention,text('我终于过啦')]);await f.advance(4200)
   assert.equal(f.sent[1].file,undefined)
@@ -581,7 +581,7 @@ test('23 句真实点单格式经群消息入口、调度、授权到回执，�
   const {renderReply}=await import('../../src/private/media.mjs')
   for(const id of savedIds){
     const f=fixture(t,{render:renderReply})
-    f.say([text('初华，发张'+savedTitle(id)+'的表情包')]);await f.advance(4800)
+    f.say([text('云雀，发张'+savedTitle(id)+'的表情包')]);await f.advance(4800)
     assert.deepEqual(f.sent.map(s=>s.file),[{format:'saved',id}],id+' '+f.state().reason)
     assert.ok(f.sent[0].ms>=1000)
     assert.equal(f.packets.length,0)
@@ -796,14 +796,14 @@ function expressiveGroup(t,drafts,context={}){
     }}
   })
 }
-const hotpotOffer='初华，给你夹一筷子肉'
+const hotpotOffer='云雀，给你夹一筷子肉'
 const hotpotAside='我就当是给我夹的啦～ 哼哼'
 
 test('熟人分享午饭可小得意，群里换人也需隔三条已发回复才能再用哼哼',async t=>{
   const bodies=['那我先挑红汤那边','这块牛肉我收下了','正好留着配米饭']
   const last='那最后一颗丸子归我啦～ 哼哼'
   const f=expressiveGroup(t,[hotpotAside,...bodies.map(s=>s+'～ 哼哼'),last])
-  for(const [i,line] of [hotpotOffer,'初华，给你挑个锅底','初华，再给你夹块牛肉','初华，米饭也给你留着','初华，最后一颗丸子也给你啦'].entries()){
+  for(const [i,line] of [hotpotOffer,'云雀，给你挑个锅底','云雀，再给你夹块牛肉','云雀，米饭也给你留着','云雀，最后一颗丸子也给你啦'].entries()){
     const who=i===1||i===2?other:actor
     f.say([mention,text(line)],{user_id:who,sender:{user_id:who}})
     await f.advance()
@@ -822,7 +822,7 @@ test('熟人分享午饭可小得意，群里换人也需隔三条已发回复�
 test('群友拒绝互损或认真求助时保留正文，收住模型多写的语气尾巴',async t=>{
   for(const [context,line,body] of [
     [{banter:'off'},hotpotOffer,'谢谢，先放碗里吧'],
-    [{},'初华，认真问一下，拼图从哪块开始比较好','可以先把四个角找出来']
+    [{},'云雀，认真问一下，拼图从哪块开始比较好','可以先把四个角找出来']
   ]){
     const f=expressiveGroup(t,[body+'～ 哼哼'],context)
     f.say([mention,text(line)])
@@ -834,7 +834,7 @@ test('群友拒绝互损或认真求助时保留正文，收住模型多写的�
 
 test('带语气的群聊草稿被撤回后，下一轮仍可自然使用',async t=>{
   const f=expressiveGroup(t,['第一口我先尝啦～ 哼哼',hotpotAside])
-  const source=f.say([mention,text('初华，这口给你尝尝？')])
+  const source=f.say([mention,text('云雀，这口给你尝尝？')])
   await f.advance(700)
   f.recall(source)
   await f.advance()
@@ -854,10 +854,10 @@ test('即使氛围合适，模型选择普通说法就不自动加尾巴',async 
   assert.equal(f.stops.length,0)
 })
 
-test('群里直接邀初华对戏才接一个完整动作，和小得意共用间隔',async t=>{
+test('群里直接邀云雀对戏才接一个完整动作，和小得意共用间隔',async t=>{
   const scene='你说呢～（笑着往前挪了半步）还猜不着呀？'
   const f=expressiveGroup(t,[scene,hotpotAside])
-  f.say([mention,text('初华，来对戏呀（探头看你）你在这儿等谁呢？')])
+  f.say([mention,text('云雀，来对戏呀（探头看你）你在这儿等谁呢？')])
   await f.advance()
   f.say([mention,text(hotpotOffer)])
   await f.advance()
@@ -889,7 +889,7 @@ test('叫名收到回复后单发图片或视频，三秒后追问不丢上文�
       second.output[0].content[0].text=JSON.stringify({decision:'speak',draft:'我喜欢听猫打呼噜呀'})
       return second
     }}})
-    f.say([text('初华，喜欢猫还是狗？')])
+    f.say([text('云雀，喜欢猫还是狗？')])
     await f.advance(7000)
     assert.equal(f.sent.length,1)
     f.say([media])
@@ -899,7 +899,7 @@ test('叫名收到回复后单发图片或视频，三秒后追问不丢上文�
     assert.deepEqual(f.reads,[])
     assert.equal(f.packets.length,2)
     const {input,instructions}=f.packets[1].body
-    assert.deepEqual(JSON.parse(input).lines.map(l=>l.text),['初华，喜欢猫还是狗？','这只猫真会挑地方睡觉','为什么选猫？'])
+    assert.deepEqual(JSON.parse(input).lines.map(l=>l.text),['云雀，喜欢猫还是狗？','这只猫真会挑地方睡觉','为什么选猫？'])
     assert.match(instructions,/没有看到/)
     assert.equal(f.sent.length,2)
   }

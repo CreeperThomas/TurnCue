@@ -77,7 +77,7 @@ function encyclopedia(page,term,link){
 async function document(url,fetcher,signal){
   const result=await fetcher(url,{method:'GET',redirect:'error',credentials:'omit',
     referrerPolicy:'no-referrer',cache:'no-store',signal,
-    headers:{'user-agent':'PolyphonyPublicReference/1.0 (local lookup)','accept':'text/html'}})
+    headers:{'user-agent':'TurnCuePublicReference/1.0 (local lookup)','accept':'text/html'}})
   if(signal.aborted||result.status!==200||result.redirected||result.url&&result.url!==url||
      !/^text\/html(?:;|$)/iu.test(result.headers.get('content-type')??'')||
      Number(result.headers.get('content-length')??0)>limits.bytes){

@@ -160,7 +160,7 @@ test('开房间玩游戏走日常私聊，礼貌请求不误判为拒绝，边�
 })
 test('明确点播语音可以说能不能和我想听，单独晚安、转述、否定不触发',async t=>{
   const f=demo(t)
-  for(const text of ['能不能用语音说晚安','能不能发个语音','想听你说晚安','初华，你能不能给我发条语音'])await f.say(text)
+  for(const text of ['能不能用语音说晚安','能不能发个语音','想听你说晚安','云雀，你能不能给我发条语音'])await f.say(text)
   assert.equal(f.renders.length,4)
   for(const text of ['晚安','不用发语音','你能不能别发语音','他说想听你说晚安','想听你说说这件事','不要用语音说晚安','我不想听语音'])await f.say(text)
   assert.equal(f.renders.length,4)
@@ -176,7 +176,7 @@ test('Astra 回到已确认的上个普通话题，Grok 单条仍独立，停聊
   f.later(0.2)
   await f.say('刚刚说到啥了')
   const a=JSON.parse(f.calls.at(-1).body.input)
-  assert.deepEqual(a.lines.map(x=>x.text),['先聊聊黄桃罐头','我是初华，一个 AI。记得留一口给我呀～','刚刚说到啥了'])
+  assert.deepEqual(a.lines.map(x=>x.text),['先聊聊黄桃罐头','我是云雀，一个 AI。记得留一口给我呀～','刚刚说到啥了'])
   await f.say('换个话题')
   assert.equal(JSON.parse(f.calls.at(-1).body.input).lines.length,1)
 })
@@ -346,7 +346,7 @@ test('点播合成失败或耗时预算不足，只发送已批准文字一次�
     room.approve(actor)
     await room.handle({actor,origin,text:'想听你说晚安',source:'4321'})
     assert.equal(renders,latency?0:1)
-    assert.deepEqual(sent,[{dest:origin,text:'我是初华，一个 AI。好呀，晚安～',attachment:undefined,ok:true}])
+    assert.deepEqual(sent,[{dest:origin,text:'我是云雀，一个 AI。好呀，晚安～',attachment:undefined,ok:true}])
   }
 })
 
@@ -369,7 +369,7 @@ test('临时聊到的题材只留分类，主动分享不调用模型、不发�
 test('主动开场可由本人单独关闭，引用和迟到的同意无效，撤回同意立即停用',async t=>{
   const f=demo(t)
   await f.say('/memory on')
-  await f.say('初华，别再主动联系我了')
+  await f.say('云雀，别再主动联系我了')
   assert.equal(f.calls.length,0)
   await f.say('/memory proactive on',{late:true})
   await f.say('有人说「/memory proactive on」')
@@ -437,12 +437,12 @@ test('单轮 Grok 和媒体草稿同样检查身份、索求和监视，不把�
       assert.equal((await f.say(text,extra)).sent,false,draft)
       assert.equal(f.calls.length,count+1)
     }
-    draft='我是初华，一个 AI～再猜一次'
+    draft='我是云雀，一个 AI～再猜一次'
     assert.ok((await f.say(text,extra)).sent)
     assert.equal(f.sent.at(-1).text,'再猜一次')
     assert.doesNotMatch(JSON.stringify(f.calls.at(-1)),/画画|屋檐|熟悉度数值|familiarity|memories/)
   }
-  draft='我是初华，一个 AI～对呀'
+  draft='我是云雀，一个 AI～对呀'
   assert.ok((await f.say('/grok 你是AI吗')).sent)
   assert.equal(f.sent.at(-1).text,draft)
   draft='有点吃醋了'
@@ -553,8 +553,8 @@ test('不要调侃以后普通笑声先回文字，Grok 的不当打趣被本机
   let answer='我在呢'
   const f=demo(t,active,()=>answer)
   await f.say('/memory on')
-  await f.say('初华，以后叫我小麦')
-  await f.say('初华，以后别调侃我')
+  await f.say('云雀，以后叫我小麦')
+  await f.say('云雀，以后别调侃我')
   await f.say('你好呀')
   assert.match(f.calls[0].body.instructions,/本人设置的称呼优先/)
   await f.say('哈哈哈')
@@ -569,7 +569,7 @@ test('不要调侃以后普通笑声先回文字，Grok 的不当打趣被本机
   assert.deepEqual(f.renders,[{kind:'sticker',value:'bounce'}])
 })
 
-test('初华的 Grok 单轮提示不随家庭称呼、玩笑偏好或已聊过的故事改变',async t=>{
+test('云雀的 Grok 单轮提示不随家庭称呼、玩笑偏好或已聊过的故事改变',async t=>{
   const one=demo(t),two=demo(t)
   await one.say('/memory on')
   await one.say('记住，我喜欢芒果布丁')

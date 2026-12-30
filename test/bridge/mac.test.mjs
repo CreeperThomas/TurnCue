@@ -8,7 +8,7 @@ const input={mode:'observe',confirmed:true,group:'54321',bot:'12345',token:rando
 const ports='p3\nf10\nn127.0.0.1:15099\nf11\nn127.0.0.1:13001\n'
 const inventory=async()=>listeners(ports)
 const probe=async port=>assert.equal(port,13001)
-test('初华端口只能由同一进程监听回环地址，拒绝 HTTP、通配监听、端口复用和错误环境',()=>{
+test('云雀端口只能由同一进程监听回环地址，拒绝 HTTP、通配监听、端口复用和错误环境',()=>{
   const info=listeners(ports)
   assert.deepEqual(info,{host:true,websocket:true,owner:'3'})
   for(const lines of [ports.replace('127.0.0.1','*'),ports.replace('f11','p4'),ports+'n127.0.0.1:13000\n',ports+ports,

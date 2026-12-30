@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {openPrivate} from '../../src/private/session.mjs'
 import {openContacts,enableFamilyMemory} from '../../src/private/contacts.mjs'
 import {draftFor} from '../../src/private/dialogue.mjs'
-import {compose} from '../../src/shadow/chuhua.mjs'
+import {compose} from '../../src/shadow/compose.mjs'
 
 const a='12340001',other='54320001'
 const now=1700000000000
@@ -51,7 +51,7 @@ test('本机指定的私聊称呼在重启和兴趣到期后仍保留，只对�
   assert.equal(self.memory,true)
   assert.equal(self.learning,true)
   assert.equal(self.familiarity,0)
-  assert.equal(self.family,'chuhua-v1')
+  assert.equal(self.family,'sample-v1')
   const hint=await instructions(self)
   for(const label of ['爸爸','妈妈','Codex','主人'])assert.match(hint,new RegExp(label))
   assert.doesNotMatch(hint,/12340001|54320001/)
@@ -62,7 +62,7 @@ test('本机指定的私聊称呼在重启和兴趣到期后仍保留，只对�
   let group
   await compose({scope:'group',context:self,lines:[{who:'群友1',at:true,text:'今天想玩什么',ms:now}],complete:async r=>{group=r}})
   assert.ok(group)
-  assert.doesNotMatch(JSON.stringify(group),/chuhua-v1|爸爸|妈妈|主人|Codex/)
+  assert.doesNotMatch(JSON.stringify(group),/sample-v1|爸爸|妈妈|主人|Codex/)
 })
 
 test('群友声明和私聊文字均不新增身份，单独清除称呼、停聊、撤权和关闭记忆均生效',async t=>{
@@ -95,7 +95,7 @@ test('群友声明和私聊文字均不新增身份，单独清除称呼、停�
   assert.equal(f.room.status(a).memory,false)
 })
 
-const family={state:'approved',introduced:true,memory:true,family:'chuhua-v1'}
+const family={state:'approved',introduced:true,memory:true,family:'sample-v1'}
 async function rehearse(lines,{status=family,reply='怎么啦，先歇一会儿吧～'}={}){
   let count=0,body
   const result=await draftFor(lines.map((line,i)=>({text:line.text??line,ms:now+i,self:!!line.self})),

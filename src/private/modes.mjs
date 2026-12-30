@@ -1,5 +1,5 @@
 // Local switches are fixed for the life of the authenticated connection.
-import {compose} from '../shadow/chuhua.mjs'
+import {compose} from '../shadow/compose.mjs'
 import {pictureSchema,decodeDecision,copiesInstructions} from '../shadow/decision.mjs'
 import {stickerMode} from './stickers.mjs'
 export {stickerDraft} from './stickers.mjs'
@@ -19,7 +19,7 @@ const harassment=/(?:给我|快|必须|逼你|求你|来张|看看|发).{0,8}(?:
 const refuse=/不要|不想|别发|不用|别用|不许|(?<!能)不能|停止|取消|关闭|别再|别聊|不需要|算了/u
 // Negating an ingredient is not a request to stop the conversation.
 const declined=line=>refuse.test(line.replace(/不要(?:辣|香菜|葱|蒜|糖|冰)(?=[,。!?、]|$)/gu,''))
-const voiceRequest=/^(?:小?初华[,!~]?|你|请|可以|能不能|帮我|给我)*(?:用语音|发[条个段]?语音|语音回复|(?:我)?想听你(?:的声音|说(?:一[声句])?晚安))/u
+const voiceRequest=/^(?:小?云雀[,!~]?|你|请|可以|能不能|帮我|给我)*(?:用语音|发[条个段]?语音|语音回复|(?:我)?想听你(?:的声音|说(?:一[声句])?晚安))/u
 export function deliveryMode(raw,features={}){
   const text=raw.trim(),line=compact(text)
   const explicit=/^\/grok(?:\s+|$)/iu.test(text)

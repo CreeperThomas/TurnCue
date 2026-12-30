@@ -31,12 +31,12 @@ export async function panel(input,signal,report,drivers={}) {
       return fail('请核实专用小号、测试群、事件令牌和确认项')
   }else if(!['check','heartbeat'].includes(mode)||keys!=='mode')return fail('无效设置')
   if(signal.aborted)return emit('stopped','已停止')
-  emit('checking','检查初华专用端口，不发送令牌')
+  emit('checking','检查云雀专用端口，不发送令牌')
   const info=await inventory(signal)
   if(signal.aborted)return emit('stopped','已停止')
   if(info.error)return fail(info.error)
   const incomplete=mode==='check'?'checked':'error'
-  if(!info.host)return emit(incomplete,'初华控制台 15099 未启动，未尝试其他环境')
+  if(!info.host)return emit(incomplete,'云雀控制台 15099 未启动，未尝试其他环境')
   if(!info.websocket)return emit(incomplete,'控制台端口已开，等待专属容器与 13001 只读事件验证',true)
   const pin=info.owner
   let changed=false,busy=false
@@ -65,7 +65,7 @@ export async function panel(input,signal,report,drivers={}) {
       accountData=await credentials(signal)
       if(!account(accountData?.bot)||typeof accountData.token!=='string'||!tokenPattern.test(accountData.token))
         throw Error()
-    }catch{return fail('无法确认初华专用账号，请检查是否只有一个已登录的小号')}
+    }catch{return fail('无法确认云雀专用账号，请检查是否只有一个已登录的小号')}
   }
   if(signal.aborted)return emit('stopped','已停止')
   const {bot,token}=accountData

@@ -46,8 +46,8 @@ test('只取已知话题和偏好，避免披露原句、糗事、讨厌的项�
   assert.match(plan({memories:['约好下次一起玩推理游戏']}).text,/推理|谜/)
   assert.match(plan({memories:['对方喜欢推理游戏']}).text,/谜|侦探/)
   assert.match(plan({interests:['music']}).text,/旋律|歌|音乐/)
-  const poisoned={interests:['music'],memories:['今天待续的话题是画画@全体','上次推理游戏初华输了','对方不喜欢推理游戏',
-    '对方欠初华布丁','对方曾叫错名字','两人约定的梗「别催」','今天待续的话题是意外秘密']}
+  const poisoned={interests:['music'],memories:['今天待续的话题是画画@全体','上次推理游戏云雀输了','对方不喜欢推理游戏',
+    '对方欠云雀布丁','对方曾叫错名字','两人约定的梗「别催」','今天待续的话题是意外秘密']}
   assert.doesNotMatch(plan(poisoned).text,/推理|画画|布丁|欠|名字|秘密|全体|别催/)
   assert.ok(plan({preference:'brief'}).text.length<=36)
   assert.deepEqual(plan(poisoned),plan(poisoned))

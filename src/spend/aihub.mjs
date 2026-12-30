@@ -11,7 +11,7 @@ const check=ok=>{if(!ok)throw Error('AIHubMix unavailable')}
 export async function readGrokKey(signal){
   try{
     const {stdout}=await exec('/usr/bin/security',[
-      'find-generic-password','-s','Polyphony.Example.AIHubMix','-a','api-key','-w'
+      'find-generic-password','-s','TurnCue.Example.AIHubMix','-a','api-key','-w'
     ],{timeout:5000,maxBuffer:4096,signal,env:{PATH:'/usr/bin:/bin'}})
     const token=stdout.trim()
     check(/^[!-~]{10,4096}$/.test(token))

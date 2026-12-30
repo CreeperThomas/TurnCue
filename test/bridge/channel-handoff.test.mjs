@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url'
 // Exercise the real pipe and FIFO against a standalone stub. It has no
 // QQ bindings, receives no credentials and can only echo synthetic data.
 test('接管不会给主机发提交信号，下一轮仍能正常提交和核对回执',{skip:process.platform!=='darwin'},async t=>{
-  const root=mkdtempSync(join(tmpdir(),'chuhua-rpc-'))
+  const root=mkdtempSync(join(tmpdir(),'sample-rpc-'))
   const controller=new AbortController()
   t.after(()=>{controller.abort();rmSync(root,{recursive:true,force:true})})
   const file=join(root,'src/bridge/channel.mjs')
