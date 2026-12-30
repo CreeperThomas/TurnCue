@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>初华的聊天排练室 · Polyphony</title>
+<style>/*TYPE*/
+/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Polyphony</strong><span>离线演示</span><span class="offline">本机离线 · 不连接 QQ</span></div></header>
+<main class="wrap ts-inline">
+<div class="head">
+<div><h1 class="title ts-title">初华的聊天排练室</h1><p>示例路由使用 <strong id="dailyModel"></strong> 和 <strong id="privateModel"></strong>，只展示预写结果。</p></div>
+<button id="reset" class="small">重置演示</button></div>
+<div class="tools">
+<label>会话<select id="scope"></select></label>
+<label>日常口吻<select id="tone"><option value="natural">自然</option><option value="playful">俏皮</option></select></label>
+<span>虚构对话 · 预写回复 · 零费用</span>
+</div>
+<div class="split">
+<section class="work" aria-label="试聊场景" id="list"></section>
+<aside>
+<h2>本次判断</h2>
+<div id="verdict" aria-live="polite">
+<div class="tag" id="route"></div>
+<p id="reason"></p>
+<h3>这次带上的信息</h3><ul id="used"></ul>
+</div>
+<div class="controls">
+<h2 id="controlHeading">模拟成员设置</h2>
+<p id="affected"></p>
+<label id="oLine"><input id="other" type="checkbox">明确 @ 其他群友</label>
+<label id="banterLine"><input id="banter" type="checkbox">双方愿意开暧昧玩笑</label>
+<label><input id="pause" type="checkbox">本人要求停聊</label>
+<button id="forget" class="small">忘掉本会话的个人记忆</button>
+<p id="memory"></p>
+</div>
+</aside></div>
+<footer>初华 v1.0　·　排练设置仅在本页有效。切换会话会移除自选媒体，刷新恢复虚构样本。</footer>
+</main>
+<template id="editor">
+<div class="editor">
+<div id="groupOptions" hidden>
+<label>群聊片段<select id="groupScene"></select></label>
+</div>
+<div id="dmOptions" hidden>
+<div class="dmRow"><label>私聊片段<select id="dmScene"></select></label>
+<button class="small" id="nextDm">下一段</button></div>
+<label id="warmLine"><input type="checkbox" id="warm">模拟成年熟人，彼此愿意暧昧</label>
+<p id="dmContext" class="muted"></p>
+</div>
+<div class="line"><strong id="who"></strong><div id="said"></div></div>
+<div id="options">
+<div id="playOptions"><button class="small" id="play"></button></div>
+<div id="privateOptions">
+<label><input id="eligible" type="checkbox">模拟成年、双方愿意且允许处理的私聊</label>
+<label>私密私聊 · 模拟结果<select id="endpoint"><option value="off">未启用</option><option value="refuse">拒绝</option><option value="accept">接受允许的内容</option></select></label>
+</div>
+<div id="fileBox">
+<label id="assetLabel" for="file"></label><input type="file" id="file">
+<p class="muted" id="mediaInfo" role="status"></p><div id="frames"></div>
+<button class="small" id="remove">移除文件</button>
+</div>
+</div>
+<div class="line response" aria-live="polite"><strong id="speaker">初华</strong><div id="answer"></div></div>
+<div class="actions"><button id="try" class="solid">试发到本页</button><span id="status" role="status"></span></div>
+</div></template>
+<script type="module">/*POLICY*/
+/*APP*/</script>
+<!--OFL-->
+</body></html>

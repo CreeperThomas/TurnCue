@@ -1,0 +1,16 @@
+.DS_Store
+var/
+.env*
+*.env
+*.pem
+*.key
+*.db*
+*.sqlite*
+*.log
+*.jsonl
+group_*/
+*.zip
+*.app/
+node_modules/
+.superpowers/
+index.html
